@@ -1,8 +1,5 @@
-# PharmaNet eRX REST API v1 Reference
-
 Welcome to the PharmaNet REST API reference.
 
-## Common Use Cases
 
 ## PharmaNet Medication Resources
 

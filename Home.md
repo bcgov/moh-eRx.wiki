@@ -10,4 +10,5 @@ For more information about PharmaNet, see [PharmaNet](https://www2.gov.bc.ca/gov
 The PharmaNet V1 API is a secure, modern, RESTful interface that allows developers to access PharmaNet services. These APIs aim to replace the need for HNSecure networking, a network being decommissioned by 2022.
 
 [Getting Started Guide](guide)
+[API Documentation]()
 

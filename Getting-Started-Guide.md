@@ -15,7 +15,8 @@ The PharmaNet API does not use the HNSecure private network and its required HNC
 
 To start developing with the PharmaNet API, you will need to apply. 
 
-How to Authenticate
+## How to Authenticate
+
 As stated, the PharmaNet API requires each application to authenticate with an OAuth2 standards compliant Identity Access Management service. At the outset, it supports the client credentials grant flow, which is essentially a system account. 
 
 

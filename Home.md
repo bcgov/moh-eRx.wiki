@@ -17,4 +17,4 @@ The PharmaNet V1 API is a secure, modern, RESTful interface that allows develope
 
 | Agreement & Conformance | Our API Development Process|
 | --- | --- |
-| To use the PharmaNet API, you need to comply with the PharmaNet API Agreement. In addition, in order to access the production PharmaNet APIs your application must pass conformance.<br/><br/>- [PharmaNet API Agreement]()<br/>- [PharmaNet Conformance](https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/software/conformance-standards) | To learn more about the development of the PharmaNet APIs click the [Code](https://github.com/bcgov/moh-eRx) link above. |
+| To use the PharmaNet API, you need to comply with the PharmaNet API Agreement. In addition, in order to access the production PharmaNet APIs your application must pass conformance.<br/><br/><br/>- [PharmaNet Conformance](https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/software/conformance-standards) | To learn more about the development of the PharmaNet APIs click the [Code](https://github.com/bcgov/moh-eRx) link above. |

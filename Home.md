@@ -7,7 +7,7 @@ PharmaNet users include community pharmacies, hospital pharmacies, emergency dep
 
 For more information about PharmaNet, see [PharmaNet](https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/pharmacare-for-bc-residents/pharmanet)
 
-The PharmaNet V1 API is a secure, modern, RESTful interface that allows developers to access PharmaNet services. These APIs aim to replace the need for HNSecure networking, a network being decommissioned by 2022.
+The PharmaNet API is a secure, modern, RESTful interface that allows developers to access PharmaNet services. These APIs aim to replace the need for HNSecure networking, a network being decommissioned by 2022.
 
 - [Getting Started Guide](Getting-Started-Guide)
 - [API Documentation](PharmaNet-API-v1)

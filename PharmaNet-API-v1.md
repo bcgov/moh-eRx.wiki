@@ -8,7 +8,7 @@ The PharmaNet APIs are organized by HL7 FHIR Resource Type. Each HL7 FHIR Resour
 
 - [Medication](Medication)
 - [MedicationDispense](MedicationDispense)
-- [MedicationRequest](MedicationRequest), a Prescription
+- [MedicationRequest](MedicationRequest)
 - [MedicationStatement](MedicationStatement)
 
 ## Additional PharmaNet Resources

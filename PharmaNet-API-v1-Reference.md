@@ -1,13 +1,15 @@
-Welcome to the PharmaNet REST API reference.
+# PharmaNet API Reference
+You can find general information about the API [here](). All requests to the PharmaNet API require authentication. 
 
+New to the PharmaNet API? View our [Getting Started Guide]().
 
-## PharmaNet Medication Resources
+The PharmaNet APIs are organized by HL7 FHIR Resource Type. Each HL7 FHIR Resource type has its own PharmaNet URI, or endpoint. The Resources support one or more transactions related to the resource type and authorized access is managed by OAuth2 scopes.
 
-The PharmaNet APIs are organized by resource type. Each HL7 FHIR Resource type has its own URI, or endpoint. The Resources support one or more transactions related to the resource type and authorized access is managed by OAuth2 scopes.
+## Medications Resources
 
 - [Medication](Medication)
 - [MedicationDispense](MedicationDispense)
-- [MedicationRequest](MedicationRequest)
+- [MedicationRequest](MedicationRequest), a Prescription
 - [MedicationStatement](MedicationStatement)
 
 ## Additional PharmaNet Resources

@@ -1,3 +1,1 @@
-- Agreement & Conformance
-- Our API Development Process
-- Mailing List
+| Agreement & Conformance | Our API Development Process| Mailing List |

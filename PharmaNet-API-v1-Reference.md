@@ -5,19 +5,20 @@ Welcome to the PharmaNet REST API reference.
 
 The PharmaNet APIs are organized by resource type. Each HL7 FHIR Resource type has its own URI, or endpoint. The Resources support one or more transactions related to the resource type and authorized access is managed by OAuth2 scopes.
 
-- [Medication](Medication.md)
-- [MedicationDispense](MedicationDispense.md)
-- [MedicationRequest](MedicationRequest.md)
-- [MedicationStatement](MedicationStatement.md)
+- [Medication](Medication)
+- [MedicationDispense](MedicationDispense)
+- [MedicationRequest](MedicationRequest)
+- [MedicationStatement](MedicationStatement)
 
 ## Additional PharmaNet Resources
 
 In addition to the core Medication Resources, PharmaNet supports additional resources and the corresponding HL7-v2 interactions.
 
-- [Claim](Claim.md)
-- [Location](Location.md)
-- [Patient](Patient.md)
-- [Practitioner](Practitioner.md)
+- [Consent](Consent)
+- [Claim](Claim)
+- [Location](Location)
+- [Patient](Patient)
+- [Practitioner](Practitioner)
 
 ## PharmaNet Private Practice Interactions for ePrescribing
 

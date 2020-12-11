@@ -5,3 +5,5 @@ PharmaNet, administered by the [Ministry of Health](https://www2.gov.bc.ca/healt
 PharmaNet users include community pharmacies, hospital pharmacies, emergency departments, hospitals, community health practices, the College of Pharmacists of British Columbia. and the College of Physicians & Surgeons of British Columbia.
 
 For more information about PharmaNet, see [PharmaNet](https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/pharmacare-for-bc-residents/pharmanet)
+
+The PharmaNet V1 API is a secure interface that allows developers to access PharmaNet services. These APIs aim to replace the need for HNSecure networking, a network being decommissioned by 2022.

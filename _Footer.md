@@ -1,6 +1,3 @@
 | Agreement & Conformance | Our API Development Process| Mailing List |
 | --- | --- | ---|
-| To use the Strava API, you need to comply with the Strava API Agreement and our Brand Guidelines. Mandatory logos, linking, and attribution rules can also be found in the guidelines.
-
-- [PharmaNet API Agreement]()
- - [PharmaNet Conformance]() | | |
+| To use the PharmaNet API, you need to comply with the PharmaNet API Agreement. In addition, in order to access the production PharmaNet APIs your application must pass conformance.<br/><br/>- [PharmaNet API Agreement]()<br/>- [PharmaNet Conformance](https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/software/conformance-standards) | | |

@@ -1,3 +1,1 @@
-| Agreement & Conformance | Our API Development Process| Mailing List |
-| --- | --- | ---|
-| To use the PharmaNet API, you need to comply with the PharmaNet API Agreement. In addition, in order to access the production PharmaNet APIs your application must pass conformance.<br/><br/>- [PharmaNet API Agreement]()<br/>- [PharmaNet Conformance](https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/software/conformance-standards) | | |
+Copyright &copy; 2020 Province of British Columbia. 

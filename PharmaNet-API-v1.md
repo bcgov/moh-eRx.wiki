@@ -1,3 +1,5 @@
+# PharmaNet API
+
 You can find general information about the API [here](). All requests to the PharmaNet API require authentication. 
 
 New to the PharmaNet API? View our [Getting Started Guide]().

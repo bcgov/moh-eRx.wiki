@@ -1,1 +1,1 @@
-Copyright &copy; 2020 Province of British Columbia. 
+Copyright &copy; 2020 Province of British Columbia. All rights reserved.

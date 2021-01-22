@@ -15,7 +15,7 @@ This modern API work seeks to achieve four goals:
 
 The approach is a pragmatic one, where we ask the vendor community to go on a journey with us, incrementally moving towards an end state of a modernized integration model with PharmaNet that is built on:
 
-1. Highly elastic and scalable HL7 FHIR Restful microservices.
+1. Highly elastic and scalable HL7 FHIR Restful micro services.
 2. Uses standard [OAuth2](https://oauth.net/2/) authorization flows.
 3. Is accessible via the Internet.
 4. Is managed by security software and API management gateway software.
@@ -31,7 +31,7 @@ The approach is a pragmatic one, where we ask the vendor community to go on a jo
 - When a 'wet' signature is required when a prescriber submits a prescription, the FHIR DocumentReference will include a `signature` extension for the electronic signature, specifying its mime-type as a binary image, such as `image/jpeg` in the `sigFormat` field.  In the future, the signature requirement may evolve to that of a digital signature format, such as [W3C XML Digital Signature](https://www.w3.org/Signature/Activity.html)
 - Protect resource endpoints with OAuth2 using Bearer tokens (OAuth2 access tokens; aka JSON Web Token,or JWT)
 - Keep HL7-v2 payload *opaque* to the resource server, with one exception: process the HL7-v2 Message Header (MSH) to ensure that the resource and scopes align to the HL7-v2 interaction, which allows access policy enforcement determined from Bearer token claims.
-- Use microservice design pattern for maximum elasticity and scale.
+- Use micro service design pattern for maximum elasticity and scale.
 - APIs are self-documented using OpenAPI (fka Swagger) and will include ability to pass Bearer Token as Authorization.
 - APIs will be testable/trialed using TEST environment, a base domain similar to production but using fictitious data.
 - APIs will be versioned, with previous versions as part of the base URI, for example (not a real endpoint):
@@ -53,7 +53,7 @@ Some of features of the design are adopted or adapted from the [HL7 FHIR RESTful
 
 - Do not include Personally Identifiable Information in the resource URI. This is because URLs can often be logged in network traffic monitoring tooling, and or cached in browsers.  This means that the BC Personal Health number cannot be the resource identifier, since the PHN is considered PI. Use the HDID or other surrogate key.
 - Leverage API Management software over whitelist or blacklist IP to control access to the APIs. 
-- Where possible keep microservice routes private, only exposing to authorized services: make publicly reachable only through the API Management software (Kong).
+- Where possible keep micro service routes private, only exposing to authorized services: make publicly reachable only through the API Management software (Kong).
 
 ## API Publishing
 
@@ -82,21 +82,20 @@ The services exposed by the PharmaNet API flow through the architecture in a typ
 
 ## API Solution Components
 
-The API is organized into a set of microservices, based upon the HL7 FHIR Resources model. Each resource supports one or more interactions or transactions, and each of those transactions is a HL7 FHIR DocumentReference containing the HL7-v2 request or response.
+The API is organized into a set of micro services, based upon the HL7 FHIR Resources model. Each resource supports one or more interactions or transactions, and each of those transactions is a HL7 FHIR DocumentReference containing the HL7-v2 request or response.
 
-Each API Resource component interacts with the PharmaNet Authorization platform (Keycloak) to verify the access_token presented. The API components then communicate to the PharmaNet via a private channel to a proxy.
+Each API Resource component interacts with the Ministry of Health Authorization platform (KeyCloak) to verify the access_token presented. The API components then communicate to the PharmaNet via a private channel to a proxy.
 
 The electronic signatures captured for each prescription recorded, are stored in a high-available database and returned during a prescription retrieval interaction.
 
-![API Components](../diagrams/out/PNet_API_Components-page1.png)
-![Other Components](../diagrams/out/PNet_API_Components-page2.png)
-
+![API Components](./images/PNet_API_Components-page1.png)
+![Other Components](./images/PNet_API_Components-page2.png)
 
 ## HL7v2 Electronic Prescribing Messaging Specifications
 
 ### Interactions
 
-An interaction is a request/response pairing, with two HL7-v2 messages contained in the Body of the HTTP request/response. The RESTful microservice implements a single Interaction, with its URI naming based on FHIR resource models.
+An interaction is a request/response pairing, with two HL7-v2 messages contained in the Body of the HTTP request/response. The RESTful micro service implements a single Interaction, with its URI naming based on FHIR resource models.
 
 The structure [EBNF]("https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form") of the endpoint Resource URI is:
 
@@ -112,7 +111,7 @@ https:/api.example.org/PharmaNet/MedicationService/v1/MedicationStatement
 
 #### Interaction Scope
 
-For a list of interactions in scope for this API set, see [API Reference](../api-reference/README.md)
+TBD
 
 ### Use of HTTP
 
@@ -208,4 +207,4 @@ When the HL7-v2 message can be processed, the HTTP response code will be `200 OK
 
 The overall logic for determining the response code is illustrated in this logic diagram:
 
-![Response Code Logic](../diagrams/out/PNet_API_Processing.png)
+![Response Code Logic](./images/PNet_API_Processing.png)

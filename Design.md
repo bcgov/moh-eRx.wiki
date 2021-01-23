@@ -78,7 +78,7 @@ Some of features of the design are adopted or adapted from the [HL7 FHIR RESTful
 
 The services exposed by the PharmaNet API flow through the architecture in a typical manner,as illustrated in the diagram:
 
-![Typical Flow](../diagrams/out/PNet_API_Flow.png)
+![Typical Flow](./images/PNet_API_Flow.png)
 
 ## API Solution Components
 

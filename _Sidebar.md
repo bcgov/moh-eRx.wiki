@@ -4,7 +4,6 @@
 * [Getting Started Guide](Getting-Started-Guide)
  - [Developing with the PharmaNet APIs](Developing-Guide)
 * [API Documentation](PharmaNet-API-v1)
-* FHIR Resource Services
   * [Claim Resource](Claim)
   * [Consent Resource](Consent)
   * [Location Resource](Location)

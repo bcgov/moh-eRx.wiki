@@ -8,6 +8,7 @@
   * [Consent Resource](Consent)
   * [Location Resource](Location)
   * [Medication Resource](Medication)
-  * [Medication Dispense](MedicationDispense)
+  * [MedicationDispense Resource](MedicationDispense)
+  * [MedicationRequest Resource](MedicationRequest)
 * [Design](Design)
   * [Authentication Concepts](Auth-Concepts)

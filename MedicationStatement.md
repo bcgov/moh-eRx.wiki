@@ -7,7 +7,7 @@ This resource endpoint is following  HL7 FHIR version 4.0.1 specifications. It i
 The payload of a MedicationStatement request contains an HL7 FHIR compliant DocumentReference, which contains the HL7-v2 message, Base 64 encoded, as listed in the table below. A successful response will contain the corresponding HL7-v2 message, also wrapped in an HL7 FHIR DocumentReference.  
 
 | PharmaNet Interaction |  Type | HL7-v2 Request | HL7-v2 Response |  HTTP Request Action |
-| ------ | ------ | ------ | ------ | ---- | ----- |
+| ------ | ------ | ------ | ------ | ---- |
 | Retrieve Profile Most Recent Only Request | read | TRR_00_REQUEST | TRR_00.50_RESPONSE |  POST |
 | Patient Profile Information Request (complete) | read | TRP_00_REQUEST | TRP_00.50_RESPONSE |  POST |
 | Patient Profile Information Request (latest) | read | TRP_00_REQUEST | TRP_00.50_RESPONSE |  POST |

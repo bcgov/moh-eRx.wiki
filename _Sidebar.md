@@ -10,5 +10,6 @@
   * [Medication Resource](Medication)
   * [MedicationDispense Resource](MedicationDispense)
   * [MedicationRequest Resource](MedicationRequest)
+  * [MedicationStatement Resource](MedicationStatement)
 * [Design](Design)
   * [Authentication Concepts](Auth-Concepts)

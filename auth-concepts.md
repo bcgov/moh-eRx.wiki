@@ -101,4 +101,4 @@ The following illustrates an example access_token with system access scope for s
 
 ## Next Steps
 
-[Invoking PharmaNet API](invoking-pharmanet-api.md)
+[Invoking PharmaNet API](invoking-pharmanet-api)

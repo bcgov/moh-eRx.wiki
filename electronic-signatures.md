@@ -6,7 +6,7 @@ The College of Physicians and Surgeons of British Columbia require that all auth
 
 An electronic signature, in the form of a digital image capture of a scribed or keyed in 'wet signature' is required for each prescription written. It must be a 'wet' signature, meaning that it is generated at the time the prescription is written.  
 
-The PNet Transaction where this is supplied is the [Prescription Record Request](../api-reference/MedicationRequest.md) transaction, as submitted to the MedicationRequest microservice endpoint.
+The PNet Transaction where this is supplied is the [Prescription Record Request](MedicationRequest) transaction, as submitted to the MedicationRequest microservice endpoint.
 
 ## Returning the prescribing practitioner's signature
 

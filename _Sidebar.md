@@ -4,6 +4,7 @@
 * [Getting Started Guide](Getting-Started-Guide)
   * [Developing with the PharmaNet APIs](Developing-Guide)
   * [Calling the PharmaNet APIs](invoking-pharmanet-api)
+  * [Electronic Signatures](electronic-signatures)
 * [API Documentation](PharmaNet-API-v1)
   * [Claim Resource](Claim)
   * [Consent Resource](Consent)

@@ -80,7 +80,7 @@ In the future, an electronic signature, in the form of a binary image may, or W3
 
 When a 'wet' signature is required when a prescriber submits a prescription, the FHIR DocumentReference payload will include an extension containing a `signature`  for the electronic signature, specifying its mime-type as an binary image, such as `image/png` in the `sigFormat` field.
 
-For more information, see [Electronic Signatures](electronic-signatures.md).
+For more information, see [Electronic Signatures](electronic-signatures).
 
 ## HL7 FHIR DocumentReference Resource Concept
 

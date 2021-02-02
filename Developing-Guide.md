@@ -4,6 +4,4 @@ Thank you for your interest in the PharmaNet eRX APIs. The documentation found h
 
 [PharmaNet eRX API Design](Design)
 
-[Design Concepts](Design-Concepts)
-
 [The PharmaNet API Reference](The-PharmaNet-API)

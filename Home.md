@@ -11,9 +11,6 @@ The PharmaNet API is a secure, modern, RESTful interface that allows developers 
 
 - [Getting Started Guide](Getting-Started-Guide)
 - [API Documentation](PharmaNet-API-v1)
-- [Create and Manage your App]()
-- [Explore the PharmaNet API Sandbox]()
-- [Libraries and Code Generation]()
 
 | Agreement & Conformance | Our API Development Process|
 | --- | --- |

@@ -1,4 +1,4 @@
-# Invoking the PharmaNet API
+# Calling the PharmaNet APIs
 
 To access the PharmaNet interaction resources, you call and specify the resource URL corresponding to the interaction your application wishes to invoke using only HTTP POST operations when submitting HL7-v2 in a FHIR DocumentReference resource over HTTPS.
 

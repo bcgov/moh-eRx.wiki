@@ -2,6 +2,7 @@
 
 * [Home](Home)
 * [Getting Started Guide](Getting-Started-Guide)
+  * [Introduction to the PharmaNet APIs](pharmanet-api)
   * [Calling the PharmaNet APIs](invoking-pharmanet-api)
   * [Electronic Signatures](electronic-signatures)
 * [API Documentation](PharmaNet-API-v1)

@@ -76,7 +76,7 @@ Connection: Closed
 
 ## Use of "Wet" Electronic Signature
 
-An electronic signature, in the form of a binary image *must* be included in the [Prescription Record Request](../api-reference/MedicationRequest.md) Interaction.
+In the future, an electronic signature, in the form of a binary image may, or W3C Digital Signature may be included in the [Prescription Record Request](../api-reference/MedicationRequest.md) Interaction.
 
 When a 'wet' signature is required when a prescriber submits a prescription, the FHIR DocumentReference payload will include an extension containing a `signature`  for the electronic signature, specifying its mime-type as an binary image, such as `image/png` in the `sigFormat` field.
 

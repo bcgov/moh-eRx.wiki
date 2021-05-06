@@ -9,7 +9,7 @@ This HL7 FHIR-compliant resource endpoint providing details and position informa
 ```
 
 | PharmaNet Interaction |  Version | Hl7-v2 Request | Required System Scope |
-| ------ | ------ | ------ |
+| ------ | ------ | ------ | ----- |
 | Patient Keyword Maintenance TCP.00.50 | PNet-R70.5 | TCP-00_REQUEST | system/Consent.write, or user/Consent.write |
 
 ## Permissions

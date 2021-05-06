@@ -18,7 +18,6 @@ The Claim is used by providers and payors, insurers, to exchange the financial i
 | Claim Details TDT_31 | PNet-R70.5 | TDT_31_REQUEST | system/Claim.read, or user/Claim.read |
 | Same-Day Reversals | PNet-R70.5 | TDT_32_REQUEST | system.Claim.read, or user/Claim.read |
 | Prior Reversals | PNet-R70.5 | TDT_33_REQUEST | system.Claim.read, or user/Claim.read |
-| Accumulated Totals | PNet-R70.5 | TDT_80_REQUEST | system.Claim.read, or user/Claim.read |
 
 ## Permissions
 

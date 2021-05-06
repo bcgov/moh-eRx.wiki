@@ -4,7 +4,7 @@ This HL7 FHIR-compliant resource endpoint providing a provider-issued list of pr
 
 The Claim is used by providers and payors, insurers, to exchange the financial information, and supporting clinical information, regarding the provision of health care services with payors and for reporting to regulatory bodies and firms which provide data analytics. The primary uses of this resource is to support eClaims, the exchange of information relating to the proposed or actual provision of healthcare-related goods and services for patients to their benefit payors, insurers and national health programs, for treatment payment planning and reimbursement.
 
-## Supported HL7-v2 Interactions with OAuth2 Scope Permissions Needed
+## Supported HL7-v2 Interactions
 
 ```javascript
 "contentType": "x-application/hl7-v2+er7"
@@ -15,7 +15,6 @@ The Claim is used by providers and payors, insurers, to exchange the financial i
 | Adjudicate a Dispense Claim TAC-TDU-0104 | PNet-R70.5 | TACTDU_0104_REQUEST | system/Claim.write, or user/Claim.write |
 | Refusal to Fill Claim TAC-TDU-0104 | PNet-R70.5 | TACTDU_0104_REQUEST | system/Claim.write, or user/Claim.write |
 | Adjudicate a Dispense Claim Reversal TAC-TDU-11 | PNet-R70.5 | TACTDU_11_REQUEST | system/Claim.write, or user/Claim.write |
-| Adjudicate Dispense Claim 
 | Claim Details TDT_31 | PNet-R70.5 | TDT_31_REQUEST | system/Claim.read, or user/Claim.read |
 | Same-Day Reversals | PNet-R70.5 | TDT_32_REQUEST | system.Claim.read, or user/Claim.read |
 | Prior Reversals | PNet-R70.5 | TDT_33_REQUEST | system.Claim.read, or user/Claim.read |

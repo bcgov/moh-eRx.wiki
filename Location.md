@@ -7,18 +7,16 @@ This HL7 FHIR-compliant resource endpoint providing details and position informa
 ```javascript
 "contentType": "x-application/hl7-v2+er7"
 ```
+| PharmaNet Interaction | Version | Hl7-v2 Request | Required System Scope |
+| ------ | ------ | ------ | ----- |
+| Get Location Details TIL.00.50 | PNet-R70.5 | TIL_00_REQUEST | system/Location.read, or user/Location.read |
 
-| PharmaNet Interaction | Description |  Type | HL7-v2 Request | HL7-v2 Response |  HTTP Request Action |
-| ------ | ------ | ------ | ------ | ---- | ----- |
-| Location inquiry  | This transaction allows the user to retrieve the name, address, and telephone number for a specified POS location identifier or Pharmacy ID from PharmaNet. This transaction will return the name, address and telephone number for a specified POS Location Identifier. | read | TIL_00.50 | TIL_00.50_RESPONSE |  POST |
 
 ## Permissions
 
 The resource endpoint examines the HL7-v2 transaction type submitted and then applies a permissions check, examining the access token provided to ensure that the calling client applications has obtained the correct permissions to allow the request to be processed. If not an HTTP 40x Error Code will be returned, without any HL7-v2 response payload. The permission scopes are based on SMART on FHIR specifications.
 
-| PharmaNet Interaction |  Hl7-v2 Request | Required System Scope |
-| ------ | ------ | ------ |
-| Location Inquiry | TIL_00.50 | system/Location.read, or user/Location.read |
+
 
 ## Example TIL.00.50 Request
 

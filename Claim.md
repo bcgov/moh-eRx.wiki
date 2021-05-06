@@ -4,25 +4,26 @@ This HL7 FHIR-compliant resource endpoint providing a provider-issued list of pr
 
 The Claim is used by providers and payors, insurers, to exchange the financial information, and supporting clinical information, regarding the provision of health care services with payors and for reporting to regulatory bodies and firms which provide data analytics. The primary uses of this resource is to support eClaims, the exchange of information relating to the proposed or actual provision of healthcare-related goods and services for patients to their benefit payors, insurers and national health programs, for treatment payment planning and reimbursement.
 
-## Supported HL7-v2 Interactions
+## Supported HL7-v2 Interactions with OAuth2 Scope Permissions Needed
 
 ```javascript
 "contentType": "x-application/hl7-v2+er7"
 ```
 
-| PharmaNet Interaction | Description |  Type | HL7-v2 Request | HL7-v2 Response |  HTTP Request Action |
-| ------ | ------ | ------ | ------ | ---- | ----- |
-| Adjudicate Pharmacare Claim | The TAC (Adjudicate Claim) update transaction is used by Pharmacies to submit a claim for a dispense of a medication, a dispense of a device, or a ‘Refusal to Fill’ to PharmaNet for adjudication. | write | TACTDU_0104_REQUEST | TACTDU_5154_RESPONSE |  POST |
-| Adjudicate Pharmacare Reversal | The TAC Claim Reversal transaction is used by Pharmacies to reverse a claim of a medication, a device, or a ‘Refusal to Fill’. | write | TACTDU_11_REQUEST | TACTDU_61_RESPONSE | POST |
+| PharmaNet Request Interaction | Version(s) | Hl7-v2 Request | Required System Scope |
+| ------ | ------ | ------ | ------ |
+| Adjudicate a Dispense Claim TAC-TDU-0104 | PNet-R70.5 | TACTDU_0104_REQUEST | system/Claim.write, or user/Claim.write |
+| Refusal to Fill Claim TAC-TDU-0104 | PNet-R70.5 | TACTDU_0104_REQUEST | system/Claim.write, or user/Claim.write |
+| Adjudicate a Dispense Claim Reversal TAC-TDU-11 | PNet-R70.5 | TACTDU_11_REQUEST | system/Claim.write, or user/Claim.write |
+| Adjudicate Dispense Claim 
+| Claim Details TDT_31 | PNet-R70.5 | TDT_31_REQUEST | system/Claim.read, or user/Claim.read |
+| Same-Day Reversals | PNet-R70.5 | TDT_32_REQUEST | system.Claim.read, or user/Claim.read |
+| Prior Reversals | PNet-R70.5 | TDT_33_REQUEST | system.Claim.read, or user/Claim.read |
+| Accumulated Totals | PNet-R70.5 | TDT_80_REQUEST | system.Claim.read, or user/Claim.read |
 
 ## Permissions
 
 The resource endpoint examines the HL7-v2 transaction type submitted and then applies a permissions check, examining the access token provided to ensure that the calling client applications has obtained the correct permissions to allow the request to be processed. If not an HTTP 40x Error Code will be returned, without any HL7-v2 response payload. The permission scopes are based on SMART on FHIR specifications.
-
-| PharmaNet Interaction |  Hl7-v2 Request | Required System Scope |
-| ------ | ------ | ------ |
-| Adjudicate a Dispense Claim TAC/TDU_01_04 - Input| TACTDU_0104_REQUEST | system/Claim.write, or user/Claim.write |
-| Adjudicate a Dispense Claim Reversal TAC/TDU_11_61 - Input| TACTDU_11_REQUEST | system/Claim.write, or user/Claim.write |
 
 ## Example TAC/TDU_01_04 Request
 

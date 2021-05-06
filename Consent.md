@@ -1,4 +1,4 @@
-# Location Resource
+# Consent Resource
 
 This HL7 FHIR-compliant resource endpoint providing details and position information for a physical place where services are provided and resources and participants may be stored, found, contained, or accommodated.
 

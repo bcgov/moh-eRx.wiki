@@ -8,9 +8,9 @@ This HL7 FHIR-compliant resource representing a person who is directly or indire
 "contentType": "x-application/hl7-v2+er7"
 ```
 
-| PharmaNet Interaction |  Hl7-v2 Request | Required System Scope |
-| ------ | ------ | ------ |
-| Prescriber Identification TIP.00.50 | TIP_00_REQUEST | system/Practitioner.read, or user/Practitioner.read |
+| PharmaNet Interaction |  Version | Hl7-v2 Request | Required System Scope |
+| ------ | ------ | ------ | ----- |
+| Prescriber Identification TIP.00.50 | PNet-R70.5 | TIP_00_REQUEST | system/Practitioner.read, or user/Practitioner.read |
 
 ## Permissions
 

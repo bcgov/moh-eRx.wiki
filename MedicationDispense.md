@@ -8,12 +8,12 @@ This resource endpoint is following  HL7 FHIR version 4.0.1 specifications. Indi
 "contentType": "x-application/hl7-v2+er7"
 ```
 
-The payload of a MedicationStatement request contains an HL7 FHIR compliant DocumentReference, which contains the HL7-v2 message, Base 64 encoded, as listed in the table below. A successful response will contain the corresponding HL7-v2 message, also wrapped in an HL7 FHIR DocumentReference.  
+The payload of a MedicationDispense request contains an HL7 FHIR compliant DocumentReference, which contains the HL7-v2 message, Base 64 encoded, as listed in the table below. A successful response will contain the corresponding HL7-v2 message, also wrapped in an HL7 FHIR DocumentReference.  
 
 | PharmaNet Interaction |  Version | Hl7-v2 Request | Required System Scope |
 | ------ | ------ | ------ | ----- |
 | Medication Update TMU.01.51 | PNet-R70.5 | TMU_01_REQUEST | system/MedicationDispense.write or user/MedicationDispense.write |
-| Medication Update Reversal TMU_11.61 | TMU_11_REQUEST | system/MedicationDispense.write or user/MedicationDispense.write |
+| Medication Update Reversal TMU_11.61 | PNet-R70.5 | TMU_11_REQUEST | system/MedicationDispense.write or user/MedicationDispense.write |
 
 ## Permissions
 

@@ -9,11 +9,13 @@ The data in the Resource covers the "who" information about the patient: its att
 ```javascript
 "contentType": "x-application/hl7-v2+er7"
 ```
-| PharmaNet Interaction |  Hl7-v2 Request | Required System Scope |
-| ------ | ------ | ------ |
-| Patient Name Search | TPN | system/Patient.read, or user/Patient.read |
-| Assign Personal Health Number | TPH | system/Patient.write, or user/Patient.write |
-| Patient Address Update | TPA | system/Patient.write, or user/Patient.write |
+| PharmaNet Interaction |  Version  | Hl7-v2 Request | Required System Scope |
+| ------ | ------ | ------ | ----- |
+| Patient Name Search  TPN.00.50 | PNet-R70.5 | TPN_00| system/Patient.read, or user/Patient.read |
+| Assign Personal Health Number TPH.00.50 | TPH_00 | system/Patient.write, or user/Patient.write |
+| Patient Address Update TPA.00.50 | PNet-R70.5 | TPA_00 | system/Patient.write, or user/Patient.write |
+| Patient Profile Information Update TPI.00.50 | system/Patient.write, or user/Patient.write |
+| Patient Profile Mailing Request TPM.00.50 | PNet-R70.5 | TPM_00 | system/Patient.read, or user/Patient.read |
 
 ## Permissions
 

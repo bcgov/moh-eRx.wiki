@@ -20,7 +20,7 @@ The resource endpoint examines the HL7-v2 transaction type submitted and then ap
 
 ## Example TIL.00.50 Request
 ```bash
-MSH|^~\\&|1234567|1234567||EMRMD|||userID:192.168.0.1|ZPN|1111|P|2.1||
+MSH|^~\&|1234567|1234567||EMRMD|||userID:192.168.0.1|ZPN|1111|P|2.1||
 ZCA||70|00|MA|01|
 ZCB|MDA|120113|1111
 ZPL|QAERXPP||||||||||||||MM

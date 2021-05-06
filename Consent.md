@@ -10,7 +10,7 @@ This HL7 FHIR-compliant resource endpoint providing details and position informa
 
 | PharmaNet Interaction | Description |  Type | HL7-v2 Request | HL7-v2 Response |  HTTP Request Action |
 | ------ | ------ | ------ | ------ | ---- | ----- |
-| Location inquiry  | This transaction allows the user to retrieve the name, address, and telephone number for a specified POS location identifier or Pharmacy ID from PharmaNet. This transaction will return the name, address and telephone number for a specified POS Location Identifier. | read | TIL_00.50 | TIL_00.50_RESPONSE |  POST |
+| Location inquiry  | This transaction allows the user to retrieve t Identifier. | read | TIL_00.50 | TIL_00.50_RESPONSE |  POST |
 
 ## Permissions
 

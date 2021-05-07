@@ -8,24 +8,24 @@ The PharmaNet APIs are organized by HL7 FHIR Resource Type. Each HL7 FHIR Resour
 
 ## Medications Resources
 
-- [Medication](Medication)
-- [MedicationDispense](MedicationDispense)
-- [MedicationRequest](MedicationRequest)
-- [MedicationStatement](MedicationStatement)
+- [Medication](Medication) is a Medication product.
+- [MedicationDispense](MedicationDispense) is a medication dispense event record.
+- [MedicationRequest](MedicationRequest) is a prescription for a patient.
+- [MedicationStatement](MedicationStatement) is medication dispense history for a patient.
 
 ## Additional PharmaNet Resources
 
 In addition to the core Medication Resources, PharmaNet supports additional resources and the corresponding HL7-v2 interactions.
 
-- [Consent](Consent)
-- [Claim](Claim)
-- [Location](Location)
-- [Patient](Patient)
-- [Practitioner](Practitioner)
+- [Consent](Consent) is a consent directive, for PharmaNet this is managing the protected word.
+- [Claim](Claim) is claims related messaging about a prescription or dispense.
+- [Location](Location) is location of a healthcare facility.
+- [Patient](Patient) is information about the patient, including managing patient identity and demographics.
+- [Practitioner](Practitioner) is information about a healthcare practitioner (e.g. a pharmacist, or doctor).
 
 ## PharmaNet HL7-v2 Interactions
 
-The PharmaNet system supports a large number of message-based services that are based upon the HL7 version 2.x Standard and the Canadian Pharmacist’s Association (CPhA) “Pharmacy Claim Standard”. The PharmaNet R70.1 Release of PharmaNet adds HL7-v2 Interactions for electronic prescribing. 
+The PharmaNet system supports a large number of message-based services that are based upon the HL7 version 2.x Standard and the Canadian Pharmacist’s Association (CPhA) “Pharmacy Claim Standard”. The PharmaNet R70.5 Release of PharmaNet adds HL7-v2 Interactions for electronic prescribing. 
 
 
 To cross-reference these HL7 version 2 interactions to the HL7 FHIR Resource URI, see the following:

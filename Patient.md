@@ -11,7 +11,8 @@ The data in the Resource covers the "who" information about the patient: its att
 ```
 | PharmaNet Interaction |  Version  | Hl7-v2 Request | Required System Scope |
 | ------ | ------ | ------ | ----- |
-| Patient Address Update TPA.00.50 | PNet-R70.5 | TPA_00| system/Patient.write, or user/Patient.write |
+| Patient Identification Query TID.00.50 | PNet-R70.5 | TID_00 | system/Patient.read, or user/Patient.read |
+| Patient Address Update TPA.00.50 | PNet-R70.5 | TPA_00 | system/Patient.write, or user/Patient.write |
 | Assign Personal Health Number TPH.00.50 | PNet-R70.5 | TPH_00 | system/Patient.write, or user/Patient.write |
 | Patient Profile Information Update TPI.00.50 |PNet-R70.5 | TPI_00 | system/Patient.write, or user/Patient.write |
 | Patient Profile Mailing Request TPM.00.50 | PNet-R70.5 | TPM_00 | system/Patient.read, or user/Patient.read |

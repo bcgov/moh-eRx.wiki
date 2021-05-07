@@ -7,14 +7,13 @@ To access the PharmaNet interaction resources, you call and specify the resource
 All PharmaNet API request use the following basic URL pattern:
 
 ```code
-https://api.example.org/PharmaNet/{service-name}/{version}/{resource}
+https://api.example.org/api/{version}/{resource}
 ```
 
 Where for this example URL:
 
 - ``https://api.example.org`` is the base domain for the PharmaNet API endpoints (this is a fictitious example).
 - `{version}` is the target service version, for example the initial version will be `v1`.
-- `{service-name}` is the name of the microservice endpoint servicing the resource request.
 - `{resource}` is the resource path, such as:
   - `MedicationRequest`, or
   - `MedicationStatement`, or

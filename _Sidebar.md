@@ -4,6 +4,7 @@
 * [Getting Started Guide](Getting-Started-Guide)
   * [Calling the PharmaNet APIs](invoking-pharmanet-api)
   * [Electronic Signatures](electronic-signatures)
+  * [Access by System Profile]()
 * [API Documentation](PharmaNet-API-v1)
   * [Claim Resource](Claim)
   * [Consent Resource](Consent)

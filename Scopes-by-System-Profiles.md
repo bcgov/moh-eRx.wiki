@@ -7,5 +7,5 @@ The following table shows the OAuth2 scopes required for a system profile. If  t
 | system/[Claim](Claim).write | - | - | - | - | - | - | - | Yes | Yes |
 | system/[Consent](Consent).read | - | - | - | - | - | - | - | Yes | Yes |
 | system/[Consent](Consent).write | - | - | - | - | - | - | - | Yes | Yes |
-| system/[Location](Location).read | - | - | - | - | - | - | - | Yes | Yes |
-| system/[Location](Location).write | - | - | - | - | - | - | - | Yes | Yes |
+| system/[Location](Location).read | - | - | Yes | Yes | - | Yes | - | - | Yes |
+| system/[Location](Location).write | - | - | - | - | - | - | - | - | - |

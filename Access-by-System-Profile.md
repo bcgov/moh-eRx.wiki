@@ -11,5 +11,5 @@ The following table shows the OAuth2 scopes required for a system profile. If  t
 | TDU DUE Update & Reversal | || MDS, Pharmacy |
 | TID Patient Identification | [Patient](Patient) | system/Patient.read | COMPAP, EDAP, HAP, In-Patient, MDS, Pharmacy |
 | TIL Get Location Details | [Location](Location) | system.Location.read | EMR, HA-BPMH, HA-Viewer, Pharmacy |
-| TIP Prescriber Identification | Practitioner(Practitioner) | system/Practitioner.read | COMPAP, EDAP, EMR, HAP, In-Patient, MDS, Pharmacy |
+| TIP Prescriber Identification | [Practitioner](Practitioner) | system/Practitioner.read | COMPAP, EDAP, EMR, HAP, In-Patient, MDS, Pharmacy |
 | TMU Medication Update & Update Reversal | | | COMPAP, EDAP, EMR, HA-BPMH, In-Patient, MDS, Pharmacy | 

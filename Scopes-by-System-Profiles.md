@@ -16,3 +16,9 @@ The following table shows the OAuth2 scopes required for a system profile. If  t
 | system/[MedicationDispense](MedicationDispense).write | - | - | - | - | - | - | - | - | - |
 | system/[MedicationRequest](MedicationRequest).read | - | - | - | - | - | - | - | - | - |
 | system/[MedicationRequest](MedicationRequest).write | - | - | - | - | - | - | - | - | - |
+| system/[MedicationStatement](MedicationStatement).read | - | - | - | - | - | - | - | - | - |
+| system/[MedicationStatement](MedicationStatement).write | - | - | - | - | - | - | - | - | - |
+| system/[Patient](Patient).read | - | - | - | - | - | - | - | - | - |
+| system/[Patient](Patient).write | - | - | - | - | - | - | - | - | - |
+| system/[Practitioner](Practitioner).read | - | - | - | - | - | - | - | - | - |
+| system/[Practitioner](Practitioner).write | - | - | - | - | - | - | - | - | - |

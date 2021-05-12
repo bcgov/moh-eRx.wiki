@@ -11,5 +11,11 @@ The following table shows the OAuth2 scopes required for a system profile. If  t
 | TDU DUE Update & Reversal | || MDS, Pharmacy |
 | TID Patient Identification | [Patient](Patient) | system/Patient.read | COMPAP, EDAP, HAP, In-Patient, MDS, Pharmacy |
 | TIL Get Location Details | [Location](Location) | system.Location.read | EMR, HA-BPMH, HA-Viewer, Pharmacy |
-| TIP Prescriber Identification | [Practitioner](Practitioner) | system/Practitioner.read | COMPAP, EDAP, EMR, HAP, In-Patient, MDS, Pharmacy |
-| TMU Medication Update & Update Reversal | | | COMPAP, EDAP, EMR, HA-BPMH, In-Patient, MDS, Pharmacy | 
+| TIP Prescriber Identification | [Practitioner](Practitioner) | system/Practitioner.read | COMPAP, EDAP, EMR, HAP, In-Patient, MDS, Pharmacy | TMU Medication Update & Update Reversal | [MedicationDispense](MedicationDispense) | system/MedicationDispense.write | COMPAP, EDAP, EMR, HA-BPMH, Pharmacy |
+| TPA Patient Address Update | [Patient](Patient) | system/Patient.write system/Patient.read | COMPAP, EDAP, In-Patient, MDS, Pharmacy |
+| TPH PHN Assignment | [Patient](Patient) | system/Patient.write system/Patient.read | COMPAP, EDAP, MDS, Pharmacy |
+| TPI Patient Medication Profile Information Update | [MedicationStatement](MedicationStatement) | system/MedicationStatement.write | COMPAP, EDAP, EMR, HA-BPMH, In-Patient, MDS, Pharmacy |
+| TPM Profile Mailing Request | [MedicationStatement](MedicationStatement) | | COMPAP, EMR, Pharmacy |
+| TPN Patient Name Search | [Patient](Patient) | system/Patient.read | COMPAP, EDAP, In-Patient, MDS, Pharmacy |
+| TRP Patient Medication Profile Request | [MedicationStatement](MedicationStatement) | system/MedicationStatement.read | COMPAP, EDAP, EMR, HA-BPMH, HAP, HA-Viewer, In-Patient, MDS, Pharmacy |
+

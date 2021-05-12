@@ -7,3 +7,4 @@ The following table shows the OAuth2 scopes required for a system profile. If  t
 | TCP Patient Protective Word Maintenance | [Consent](Consent) | system/Consent.write, system/Consent.read | MDS, Pharmacy |
 | TDR Drug Monograph Information | [Medication](Medication) | system/Medication.read | COMPAP, EDAP, EMR, In-Patient, Pharmacy |
 | TDT Daily Totals Inquiry/Adjudication Reconciliation | TBD | scopes | MDS, Pharmacy |
+| TDU DUE Inquiry | [MedicationDispense](MedicationDispense) | system/MedicationDispense.read | COMPAP, EDAP, EMR, HA-BPMH, In-Patient, Pharmacy |

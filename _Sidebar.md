@@ -2,6 +2,7 @@
 
 * [Home](Home)
 * [Getting Started Guide](Getting-Started-Guide)
+  * [API Design](Design)
   * [Calling the PharmaNet APIs](invoking-pharmanet-api)
   * [Electronic Signatures](electronic-signatures)
 * Authentication and Access
@@ -18,4 +19,4 @@
   * [MedicationStatement Resource](MedicationStatement)
   * [Patient Resource](Patient)
   * [Practitioner Resource](Practitioner)
-* [Design](Design)
+

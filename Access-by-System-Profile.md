@@ -1,7 +1,7 @@
 The following table shows the OAuth2 scopes required for a system profile. If  the profile is not listed, that system is not able to access the transaction.
 
 
-| Transaction | Authorization Scopes Needed | System Conformance Profile(s) |
+| Transaction | Authorization Scopes Needed | Permitted System Profile(s) |
 | ------ | ------ | ------ |
 | TAC/TDU Adjudicate Claims and Drug Utilization Evaluation (DUE) Update |  system/Claims.write, system/Claims.read | MDS, Pharmacy |
 | TCP Patient Protective Word Maintenance | system/Consent.write, system/Consent.read | MDS, Pharmacy |

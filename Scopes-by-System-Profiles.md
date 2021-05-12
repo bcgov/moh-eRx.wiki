@@ -3,7 +3,7 @@ The following table shows the OAuth2 scopes required for a system profile. If  t
 
 | Authorization Scope | COMPAP | EDAP | EMR | HA-BPMH | HAP | HA-Viewer | In-Patient | MDS | Pharmacy |
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ----- |
-| system/[Claim](Claim).read | - | - | - | - | - | - | - | Y | Y |
-| system/[Claim](Claim).write | - | - | - | - | - | - | - | Y | Y |
-| system/[Consent](Consent).read | - | - | - | - | - | - | - | Y | Y |
-| system/[Consent](Consent).write | - | - | - | - | - | - | - | Y | Y |
+| system/[Claim](Claim).read | - | - | - | - | - | - | - | Yes | Yes |
+| system/[Claim](Claim).write | - | - | - | - | - | - | - | Yes | Yes |
+| system/[Consent](Consent).read | - | - | - | - | - | - | - | Yes | Yes |
+| system/[Consent](Consent).write | - | - | - | - | - | - | - | Yes | Yes |

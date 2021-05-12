@@ -4,6 +4,8 @@
 * [Getting Started Guide](Getting-Started-Guide)
   * [Calling the PharmaNet APIs](invoking-pharmanet-api)
   * [Electronic Signatures](electronic-signatures)
+* Access Controls via Oauth2 Authorization Scopes
+  * [Scopes for System Profiles](Scopes-by-System-Profiles)
   * [Access by System Profile](Access-by-System-Profile)
 * [API Documentation](PharmaNet-API-v1)
   * [Claim Resource](Claim)

@@ -10,7 +10,7 @@ This HL7 FHIR-compliant resource representing a person who is directly or indire
 
 | PharmaNet Interaction |  Version | Hl7-v2 Request | Required System Scope |
 | ------ | ------ | ------ | ----- |
-| Prescriber Identification TIP.00.50 | PNet-R70.5 | TIP_00_REQUEST | system/Practitioner.read, or user/Practitioner.read |
+| Prescriber Identification TIP.00.50 | PNet-R70.5 | TIP_00_REQUEST | system/Practitioner.read |
 
 ## Permissions
 

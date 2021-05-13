@@ -12,6 +12,7 @@ The Claim is used by providers and payors, insurers, to exchange the financial i
 
 | PharmaNet Request Interaction | Version(s) | Hl7-v2 Request | Required System Scope |
 | ------ | ------ | ------ | ------ |
+| Accumulated Totals Request | PNet-R70.5 | TDT_30_REQUEST | system/Claim.read |
 | Claim Details | PNet-R70.5 | TDT_31_REQUEST | system/Claim.read |
 | Same-Day Reversals | PNet-R70.5 | TDT_32_REQUEST | system.Claim.read |
 | Prior Reversals | PNet-R70.5 | TDT_33_REQUEST | system.Claim.read |

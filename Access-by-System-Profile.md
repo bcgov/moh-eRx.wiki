@@ -3,7 +3,7 @@ The following table shows the OAuth2 scopes required for a system profile. If  t
 
 | Transaction | API Resource | Authorization Scopes | Permitted System Profile(s) |
 | ------ | ------ | ------ | ----------- |
-| TAC/TDU Adjudicate Claims and Drug Utilization Evaluation (DUE) Update |  [MedicationDispense](MedicationDispense) | system/MedicationDispense.write, system/Claim.write | MDS, Pharmacy |
+| TAC/TDU Adjudicate Claims and Drug Utilization Evaluation (DUE) Update |  [Claim](Claim) | system/Claim.write | MDS, Pharmacy |
 | TCP Patient Protective Word Maintenance | [Consent](Consent) | system/Consent.write, system/Consent.read | MDS, Pharmacy |
 | TDR Drug Monograph Information | [Medication](Medication) | system/Medication.read | COMPAP, EDAP, EMR, In-Patient, Pharmacy |
 | TDT Daily Totals Inquiry/Adjudication Reconciliation | [Claim](Claim) | system/Claim.read | MDS, Pharmacy |

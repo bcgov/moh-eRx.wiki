@@ -16,6 +16,9 @@ The payload of a MedicationDispense request contains an HL7 FHIR compliant Docum
 | ------ | ------ | ------ | ----- |
 | Adjudicate a Dispense Claim | PNet-R70.5 | TACTDU_01_REQUEST | system/MedicationDispense.write |
 | Adjudicate a Dispense Claim Reversal | PNet-R70.5 | TACTDU_11_REQUEST | system/MedicationDispense.write |
+| Adjudicate a Dispense Claim TAC/TDU/TRP | PNet-R70.5 | TACTDUTRP_01_REQUEST | system/MedicationDispense.write |
+| Adjudicate a Dispense Claim TAC/TDU/TRR | PNet-R70.5 | TACTDUTRR_01_REQUEST | system/MedicationDispense.write |
+| Adjudicate a Dispense Claim TAC/TDU/TRS | PNet-R70.5 | TACTDUTRS_01_REQUEST | system/MedicationDispense.write |
 | Medication Update | PNet-R70.5 | TMU_01_REQUEST | system/MedicationDispense.write |
 | Medication Update Reversal  | PNet-R70.5 | TMU_11_REQUEST | system/MedicationDispense.write |
 

@@ -13,7 +13,7 @@ This table maps the HL7v2 PharmaNet Transactions to FHIR Resources
 | TDU-TRP | DUE Inquiry TRP | [MedicationStatement](MedicationStatement) |
 | TDU-TRR | DUE Inquiry TRR | [MedicationStatement](MedicationStatement) |
 | TDU-TRS | DUE Inquiry TRS | [MedicationStatement](MedicationStatement) |
-| TID | Patient Identification Request | [Patient](Patient)]
+| TID | Patient Identification Request | [Patient](Patient) |
 | TIL | Location Details | [Location](Location) |
 | TIP | Prescriber Identification | [Practitioner](Practitioner) |
 | TMU | Medication Update | |

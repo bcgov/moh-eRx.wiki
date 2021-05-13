@@ -31,6 +31,14 @@ The resource endpoint examines the HL7-v2 transaction type submitted and then ap
 
 ## Example Request Message
 
+TDU_00 DUE Inquiry Message
+
 ```code
-TBD
+MSH|^~\&|DESKTOP|EMR|DESKTOP|EMRMD|2014/09/09 12:33:33|userID:192.168.0.1|ZPN|674212|P|2.1||
+ZCA|1|70|00|MA|01|
+ZCB|LDJQQ|140715|674212
+ZCC||||||||LYGYD|PQLZVK|000nnnnnnnnnn|M
+ZCD||||319233|||66999997||100|25|||||||||||||||
+ZPJ|ZPJ1^^^^^^|ZPJ2^^~ZPJ2^^~ZPJ2^^|ZPJ3^^|ZPJ4^Transaction Trace ID: 674212
+ZZZ|TDU||674212|P1|nnnnnnnnnn|||||ZZZ1^
 ```

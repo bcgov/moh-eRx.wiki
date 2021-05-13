@@ -3,11 +3,11 @@ The following table shows the OAuth2 scopes required for a system profile. If  t
 
 | Transaction | API Resource | Authorization Scopes | Permitted System Profile(s) |
 | ------ | ------ | ------ | ----------- |
-| TAC/TDU Adjudicate Claims and Drug Utilization Evaluation (DUE) Update |  [Claim](Claim) | system/Claims.write, system/Claims.read | MDS, Pharmacy |
+| TAC/TDU Adjudicate Claims and Drug Utilization Evaluation (DUE) Update |  [MedicationDispense](MedicationDispense) | system/MedicationDispense.write, system/MedicationDispense.read | MDS, Pharmacy |
 | TCP Patient Protective Word Maintenance | [Consent](Consent) | system/Consent.write, system/Consent.read | MDS, Pharmacy |
 | TDR Drug Monograph Information | [Medication](Medication) | system/Medication.read | COMPAP, EDAP, EMR, In-Patient, Pharmacy |
 | TDT Daily Totals Inquiry/Adjudication Reconciliation | [Claim](Claim) | system/Claim.read system/Claim.write | MDS, Pharmacy |
-| TDU DUE Inquiry | [MedicationDispense](MedicationDispense) | system/MedicationDispense.read | COMPAP, EDAP, EMR, HA-BPMH, In-Patient, Pharmacy |
+| TDU DUE Inquiry | [MedicationStatement](MedicationStatement) | system/MedicationStatement.read | COMPAP, EDAP, EMR, HA-BPMH, In-Patient, Pharmacy |
 | TDU DUE Update & Reversal | [Claim](Claim) | system/Claim.write | MDS, Pharmacy |
 | TID Patient Identification | [Patient](Patient) | system/Patient.read | COMPAP, EDAP, HAP, In-Patient, MDS, Pharmacy |
 | TIL Get Location Details | [Location](Location) | system.Location.read | EMR, HA-BPMH, HA-Viewer, Pharmacy |

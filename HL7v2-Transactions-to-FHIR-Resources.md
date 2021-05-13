@@ -4,3 +4,26 @@ This table maps the HL7v2 PharmaNet Transactions to FHIR Resources
 | --------- | ----------- | ------ |
 | TAC-TDU | Dispense Claims | [Claim](Claim) |
 | TAC-TDU-TRP | Dispense Claim with TRP | [Claim](Claim) |
+| TAC-TDU-TRR | Adjudicated Dispense Claim with TRR | [Claim](Claim) |
+| TAC-TDU-TRS | Adjudicate Dispense Claim with TRS | [Claim](Claim) |
+| TCP | Patient Keyword Maintenance | [Consent](Consent) |
+| TDR | Drug Monograph | [Medication](Medication) |
+| TDT | Claim Details, Reversals and Totals | [Claim](Claim) |
+| TDU | DUE Inquiry | [MedicationStatement](MedicationStatement) |
+| TDU-TRP | DUE Inquiry TRP | [MedicationStatement](MedicationStatement) |
+| TDU-TRR | DUE Inquiry TRR | [MedicationStatement](MedicationStatement) |
+| TDU-TRS | DUE Inquiry TRS | [MedicationStatement](MedicationStatement) |
+| TID | Patient Identification Request | [Patient](Patient)]
+| TIL | Location Details | [Location](Location) |
+| TIP | Prescriber Identification | [Practitioner](Practitioner) |
+| TMU | Medication Update | |
+| TPA | Patient Address Update | [Patient](Patient) |
+| TPH | Patient PHN Assignment | [Patient](Patient) |
+| TPI | Patient Profile Updates | [MedicationStatement](MedicationStatement) |
+| TPI | Dispense Cancellation | [MedicationDispense](MedicationDispense) |
+| TPM | Profile Mailing Request | [MedicationStatement](MedicationStatement) |
+| TPN | Patient Name Search | [Patient](Patient) |
+| TRP | Patient Profile Requests | [MedicationStatement](MedicationStatement) |
+| TRR | Patient Recent Meds Profile | [MedicationStatement](MedicationStatement) |
+| TRS | Patient Medication Profile | [MedicationStatement](MedicationStatement) |
+| TRX | Prescriptions | [MedicationRequest](MedicationRequest) |

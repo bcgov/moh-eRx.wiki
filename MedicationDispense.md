@@ -12,8 +12,9 @@ The payload of a MedicationDispense request contains an HL7 FHIR compliant Docum
 
 | PharmaNet Interaction |  Version | Hl7-v2 Request | Required System Scope |
 | ------ | ------ | ------ | ----- |
-| Medication Update TMU.01.51 | PNet-R70.5 | TMU_01_REQUEST | system/MedicationDispense.write or user/MedicationDispense.write |
-| Medication Update Reversal TMU_11.61 | PNet-R70.5 | TMU_11_REQUEST | system/MedicationDispense.write or user/MedicationDispense.write |
+| Adjudicate a Dispense Claim TAC-TDU-0104 | PNet-R70.5 | TACTDU_01_REQUEST | system/MedicationDispense.write |
+| Medication Update | PNet-R70.5 | TMU_01_REQUEST | system/MedicationDispense.write |
+| Medication Update Reversal  | PNet-R70.5 | TMU_11_REQUEST | system/MedicationDispense.write |
 
 ## Permissions
 

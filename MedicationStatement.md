@@ -23,7 +23,6 @@ The HL7-v2 is base-64 encoded and must declare the following content-type:
 | DUE Inquiry | PNet-R70.5 | TDU_00_REQUEST | system/MedicationStatement.read |
 | DUE Inquiry with patient profile information (complete) | PNet-R70.5 | TDUTRP_00_REQUEST | system/MedicationStatement.read |
 | DUE Inquiry with patient profile information (latest) | PNet-R70.5 | TDUTRR_00_REQUEST | system/MedicationStatement.read |
-| DUE Inquiry request | PNet-R70.5 | TDU_00_REQUEST | system/MedicationStatement.read |
 
 ## Permissions
 

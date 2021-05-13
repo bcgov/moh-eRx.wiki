@@ -9,6 +9,7 @@
   * [Authentication/Authorization Concepts](auth-concepts)
   * [Scopes for System Profiles](Scopes-by-System-Profiles)
   * [Transaction Access by System Profile](Access-by-System-Profile)
+* [HL7v2 Transactions to FHIR Resources](HL7v2-Transactions-to-FHIR-Resources)
 * [API Documentation](PharmaNet-API-v1)
   * [Claim Resource](Claim)
   * [Consent Resource](Consent)

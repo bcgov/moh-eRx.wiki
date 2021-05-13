@@ -11,7 +11,8 @@ The following table shows the OAuth2 scopes required for a system profile. If  t
 | TAC/TDU DUE Update & Reversal | [MedicationDispense](MedicationDispense) | system/MedicationDispense.write | MDS, Pharmacy |
 | TID Patient Identification | [Patient](Patient) | system/Patient.read | COMPAP, EDAP, HAP, In-Patient, MDS, Pharmacy |
 | TIL Get Location Details | [Location](Location) | system.Location.read | EMR, HA-BPMH, HA-Viewer, Pharmacy |
-| TIP Prescriber Identification | [Practitioner](Practitioner) | system/Practitioner.read | COMPAP, EDAP, EMR, HAP, In-Patient, MDS, Pharmacy | TMU Medication Update & Update Reversal | [MedicationDispense](MedicationDispense) | system/MedicationDispense.write | COMPAP, EDAP, EMR, HA-BPMH, Pharmacy |
+| TIP Prescriber Identification | [Practitioner](Practitioner) | system/Practitioner.read | COMPAP, EDAP, EMR, HAP, In-Patient, MDS, Pharmacy |
+| TMU Medication Update & Update Reversal | [MedicationDispense](MedicationDispense) | system/MedicationDispense.write | COMPAP, EDAP, EMR, HA-BPMH, Pharmacy |
 | TPA Patient Address Update | [Patient](Patient) | system/Patient.write system/Patient.read | COMPAP, EDAP, In-Patient, MDS, Pharmacy |
 | TPH PHN Assignment | [Patient](Patient) | system/Patient.write system/Patient.read | COMPAP, EDAP, MDS, Pharmacy |
 | TPI Patient Medication Profile Information Update | [MedicationStatement](MedicationStatement) | system/MedicationStatement.write | COMPAP, EDAP, EMR, HA-BPMH, In-Patient, MDS, Pharmacy |

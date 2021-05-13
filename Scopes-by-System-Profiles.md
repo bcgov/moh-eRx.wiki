@@ -4,7 +4,7 @@ The following table shows the OAuth2 scopes required for a system profile. The s
 | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ----- |
 | openid | M | M | M | M | M | M | M | M | M |
 | system/[Claim](Claim).read | - | - | - | - | - | - | - | Yes | Yes |
-| system/[Claim](Claim).write | - | - | - | - | - | - | - | - | - |
+| system/[Claim](Claim).write | - | - | - | - | - | - | - | Yes | Yes |
 | system/[Consent](Consent).read | - | - | - | - | - | - | - | Yes | Yes |
 | system/[Consent](Consent).write | - | - | - | - | - | - | - | Yes | Yes |
 | system/[Location](Location).read | - | - | Yes | Yes | - | Yes | - | - | Yes |

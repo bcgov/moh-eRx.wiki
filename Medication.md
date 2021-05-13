@@ -11,7 +11,6 @@ This resource is primarily used for the identification and definition of a medic
 ```
 | PharmaNet Interaction |  Version | Hl7-v2 Request | Required System Scope |
 | ------ | ------ | ------ | ------ |
-| Drug utilization evaluation (DUE) information inquiry | PNet-R70.5 | TDU_00.50 | system/Medication.read, or user/Medication.read, or patient/Medication.read |
 | Drug Monograph Information TDR.00.50 | PNet-R70.5 | TDR_00 | system/Medication.read, or user/Medication.read |
 
 ## Permissions

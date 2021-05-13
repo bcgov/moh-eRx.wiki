@@ -12,7 +12,6 @@ The Claim is used by providers and payors, insurers, to exchange the financial i
 
 | PharmaNet Request Interaction | Version(s) | Hl7-v2 Request | Required System Scope |
 | ------ | ------ | ------ | ------ |
-| Adjudicate a Dispense Claim TAC-TDU-0104 | PNet-R70.5 | TACTDU_0104_REQUEST | system/Claim.write |
 | Refusal to Fill Claim TAC-TDU-0104 | PNet-R70.5 | TACTDU_0104_REQUEST | system/Claim.write |
 | Adjudicate a Dispense Claim Reversal TAC-TDU-11 | PNet-R70.5 | TACTDU_11_REQUEST | system/Claim.write |
 | Claim Details TDT_31 | PNet-R70.5 | TDT_31_REQUEST | system/Claim.read |

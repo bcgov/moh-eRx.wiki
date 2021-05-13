@@ -25,5 +25,5 @@ The following table shows the OAuth2 scopes required for a system profile. If  t
 | TRX (X1/X6) Record a Prescription | [MedicationRequest](MedicationRequest) | system/MedicationRequest.write | EMR, HA-BPMH, MDS, Pharmacy |
 | TRX (X2/X7) Update Prescription Status | [MedicationRequest](MedicationRequest) | system/MedicationRequest.write | EMR, HA-BPMH, MDS, Pharmacy |
 | TRX (X3/X8) Adapt a Prescription | [MedicationRequest](MedicationRequest) | system/MedicationRequest.write | Pharmacy |
-| TRX (X4/X9) Retrieve Prescriber Prescription |  [MedicationRequest](MedicationRequest) |  system/MedicationRequest.write | EMR, HA-BPMH, Pharmacy |
+| TRX (X4/X9) Retrieve Prescriber Prescription |  [MedicationRequest](MedicationRequest) |  system/MedicationRequest.read | EMR, HA-BPMH, Pharmacy |
 

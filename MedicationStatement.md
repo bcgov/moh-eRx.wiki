@@ -17,7 +17,7 @@ The HL7-v2 is base-64 encoded and must declare the following content-type:
 ```
 | PharmaNet Interaction | Version | Hl7-v2 Request | Required System Scope |
 | ------ | ------ | ------ | ----- |
-| DUE Inquiry | PNet-R70.5 | TDU_00_REQUEST | system/MedicationStatement.read |
+| Drug Utilization Evaluation (DUE) Inquiry | PNet-R70.5 | TDU_00_REQUEST | system/MedicationStatement.read |
 | DUE Inquiry with patient profile information (complete) | PNet-R70.5 | TDUTRP_00_REQUEST | system/MedicationStatement.read |
 | DUE Inquiry with patient profile information (latest) | PNet-R70.5 | TDUTRR_00_REQUEST | system/MedicationStatement.read |
 | DUE Inquiry with profile filled elsewhere | PNet-R70.5 | TDUTRS_00_REQUEST | system/MedicationStatement.read |

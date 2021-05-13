@@ -2,7 +2,7 @@
 
 This resource endpoint is following  HL7 FHIR version 4.0.1 specifications. Indicates that a medication product is to be or has been dispensed for a named person/patient. This includes a description of the medication product (supply) provided and the instructions for administering the medication. The medication dispense is the result of a pharmacy system responding to a medication order.
 
-For PharmaNet, recording a dispense request is overloaded with the associated claim request. As a result, the interactions for inquiring about dispense claim totals, and such, are provided through the Claim resource. 
+For PharmaNet, recording a dispense request is overloaded with the associated claim request. As a result, the interactions for recording a dispense are through the Claim Resource. MedicationDispense resource is used only for Dispensing samples.
 
 ## Supported HL7-v2 Interactions
 

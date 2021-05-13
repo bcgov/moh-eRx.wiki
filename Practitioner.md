@@ -41,7 +41,7 @@ ZPH|P1|12615|||||||||||||||
 The following illustrates an example TIP_00 Request message formulated into an HTTP POST containing a body of type HL7 FHIR DocumentReference JavaScript Object Notation (JSON):
 
 ```code
-POST https://api.example.org/PharmaNet/PractitionerService/v1/Practitioner HTTP/1.1
+POST https://api.example.org/PharmaNet/api/v1/Practitioner HTTP/1.1
 Date: Tue, 04 Aug 2020 21:58:33 GMT
 Content-Type: application/fhir+json
 Content-Length: 538

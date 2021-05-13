@@ -2,6 +2,9 @@
 
 This HL7 FHIR-compliant resource endpoint providing details and position information for consent where services are provided and resources and participants may be stored, found, contained, or accommodated.
 
+## PharmaNet
+For PharmaNet, a patient can protect their medication profile using a protective keyword. Only specific system profiles (types) are able to manage that protective keyword for the patient.  This is logically a mechanism supporting consent to access, which I why the keyword maintenance capability is part of the Consent resource.
+
 ## Supported HL7-v2 Interactions
 
 ```javascript

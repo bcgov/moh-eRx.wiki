@@ -64,7 +64,7 @@ ZPX|ZPX1^Y^91^nnnnnaaaaa^A^ER^LDJQQ^LDJQQ^LDJQQ^100002^^^20140817^30010101^20140
 ZZZ|TRX|A|100001|91|nnnnnnnnnn|1|TESTING|||ZZZ1^TESTING
 ```
 
-### Mandatory Electronic Signature
+### Electronic Signature  (Not yet supported)
 
 In accordance with the BC College of Physicians and Surgeons, a prescribing practitioner must supply a "wet" signature, or electronic signature created at the time the prescription was written.  The  example shows how to capture an electronic signature following HL7 FHIR standardized method. While the HL7 FHIR specification also accepts a cryptographic digital signature, it also supports the sharing of a digital image of the signature, as supported in this specification. In this example it is a Base64 encoded version of the Portable Network Graphics image:
 

@@ -8,7 +8,7 @@ The following table shows the OAuth2 scopes required for a system profile. If  t
 | TDR Drug Monograph Information | [Medication](Medication) | system/Medication.read | COMPAP, EDAP, EMR, In-Patient, Pharmacy |
 | TDT Daily Totals Inquiry/Adjudication Reconciliation | [Claim](Claim) | system/Claim.read system/Claim.write | MDS, Pharmacy |
 | TDU DUE Inquiry | [MedicationStatement](MedicationStatement) | system/MedicationStatement.read | COMPAP, EDAP, EMR, HA-BPMH, In-Patient, Pharmacy |
-| TDU DUE Update & Reversal | [MedicationDispense](MedicationDispense) | system/MedicationDispense.write | MDS, Pharmacy |
+| TAC/TDU DUE Update & Reversal | [MedicationDispense](MedicationDispense) | system/MedicationDispense.write | MDS, Pharmacy |
 | TID Patient Identification | [Patient](Patient) | system/Patient.read | COMPAP, EDAP, HAP, In-Patient, MDS, Pharmacy |
 | TIL Get Location Details | [Location](Location) | system.Location.read | EMR, HA-BPMH, HA-Viewer, Pharmacy |
 | TIP Prescriber Identification | [Practitioner](Practitioner) | system/Practitioner.read | COMPAP, EDAP, EMR, HAP, In-Patient, MDS, Pharmacy | TMU Medication Update & Update Reversal | [MedicationDispense](MedicationDispense) | system/MedicationDispense.write | COMPAP, EDAP, EMR, HA-BPMH, Pharmacy |

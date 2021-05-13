@@ -9,10 +9,11 @@ This resource endpoint is following  HL7 FHIR version 4.0.1 resource naming conv
 ```
 | PharmaNet Interaction | Version | Hl7-v2 Request | Required System Scope |
 | ------ | ------ | ------ | ----- |
-| Retrieve patient prescription record TRX_X0.X5 | PNet-R70.5 | TRX_X0 | system/MedicationRequest.read |
-| Retrieve prescriber prescription record TRX_X4.X9 | PNet-R70.5 | TRX_X4 |  system/MedicationRequest.read|
-| Record Prescription TRX_X1.X6 |  PNet-R70.5 | TRX_X1 | system/MedicationRequest.write |
-| Change Prescription Status TRX_X2.X7 |  PNet-R70.5 | TRX_X2 | system/MedicationRequest.write |
+| Retrieve patient Prescription record | PNet-R70.5 | TRX_X0_REQUEST | system/MedicationRequest.read |
+| Record Prescription | PNet-R70.5 | TRX_X1_REQUEST | system/MedicationRequest.write |
+| Change Prescription Status | PNet-R70.5 | TRX_X2_REQUEST | system/MedicationRequest.write |
+| Add a Prescription | PNet-R70.5 | TRX_X3_REQUEST | system/MedicationRequest.write |
+| Retrieve prescriber Prescription record | PNet-R70.5 | TRX_X4_REQUEST |  system/MedicationRequest.read|
 
 ## Permissions
 

@@ -18,10 +18,11 @@ The HL7-v2 is base-64 encoded and must declare the following content-type:
 | PharmaNet Interaction | Version | Hl7-v2 Request | Required System Scope |
 | ------ | ------ | ------ | ----- |
 | Patient Profile Request TRP.00.50 | PNet-R70.5 | TRP_00_REQUEST| system/MedicationStatement.read, or user/MedicationStatement.read|
-| Patient Profile Most Recent Only TRR.00.50 | PNet-R70.5 | TRR_00_REQUEST| system/MedicationStatement.read, or user/MedicationStatement.read|
-| Patient Profile Filled Elsewhere TRS.00.50 | PNet-R70.5 | TRS_00_REQUEST| system/MedicationStatement.read, or user/MedicationStatement.read|
-| DUE inquiry with patient profile information (complete) | PNet-R70.5 | TDUTRP_00.50 | system/MedicationStatement.read, or user/MedicationStatement.read |
-| DUE inquiry with patient profile information (latest) | PNet-R70.5 | TDUTRR_00.50 | system/MedicationStatement.read, or user/MedicationStatement.read |
+| Patient Profile Most Recent Only TRR.00.50 | PNet-R70.5 | TRR_00_REQUEST| system/MedicationStatement.read |
+| Patient Profile Filled Elsewhere TRS.00.50 | PNet-R70.5 | TRS_00_REQUEST| system/MedicationStatement.read |
+| DUE inquiry with patient profile information (complete) | PNet-R70.5 | TDUTRP_00.50 | system/MedicationStatement.read |
+| DUE inquiry with patient profile information (latest) | PNet-R70.5 | TDUTRR_00.50 | system/MedicationStatement.read |
+| DUE Inquiry request | PNet-R70.5 | TDU_00.50 | system/MedicationStatement.read |
 
 ## Permissions
 

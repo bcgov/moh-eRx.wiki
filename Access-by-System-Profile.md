@@ -18,4 +18,11 @@ The following table shows the OAuth2 scopes required for a system profile. If  t
 | TPM Profile Mailing Request | [MedicationStatement](MedicationStatement) | | COMPAP, EMR, Pharmacy |
 | TPN Patient Name Search | [Patient](Patient) | system/Patient.read | COMPAP, EDAP, In-Patient, MDS, Pharmacy |
 | TRP Patient Medication Profile Request | [MedicationStatement](MedicationStatement) | system/MedicationStatement.read | COMPAP, EDAP, EMR, HA-BPMH, HAP, HA-Viewer, In-Patient, MDS, Pharmacy |
+| TRR Patient Medication Profile Request (Most Recent 15) | [MedicationStatement](MedicationStatement) | system/MedicationStatement.read | COMPAP, EDAP, EMR, HAP, In-Patient, MDS, Pharmacy |
+| TRS Patient Medication Profile Request (Filled Elsewhere) | [MedicationStatement](MedicationStatement) | system/MedicationStatement.read | Pharmacy |
+| TRX (X0/X5) Retrieve Patient Prescription | [MedicationRequest](MedicationRequest) | system/MedicationRequest.read | EMR, HA-BPMH, HA-Viewer, MDS, Pharmacy |
+| TRX (X1/X6) Record a Prescription | [MedicationRequest](MedicationRequest) | system/MedicationRequest.write | EMR, HA-BPMH, MDS, Pharmacy |
+| TRX (X2/X7) Update Prescription Status | [MedicationRequest](MedicationRequest) | system/MedicationRequest.write | EMR, HA-BPMH, MDS, Pharmacy |
+| TRX (X3/X8) Adapt a Prescription | [MedicationRequest](MedicationRequest) | system/MedicationRequest.write | Pharmacy |
+| TRX (X4/X9) Retrieve Prescriber Prescription |  [MedicationRequest](MedicationRequest) |  system/MedicationRequest.write | EMR, HA-BPMH, Pharmacy |
 

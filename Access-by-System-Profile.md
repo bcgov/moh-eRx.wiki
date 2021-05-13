@@ -15,7 +15,7 @@ The following table shows the OAuth2 scopes required for a system profile. If  t
 | TPA Patient Address Update | [Patient](Patient) | system/Patient.write system/Patient.read | COMPAP, EDAP, In-Patient, MDS, Pharmacy |
 | TPH PHN Assignment | [Patient](Patient) | system/Patient.write system/Patient.read | COMPAP, EDAP, MDS, Pharmacy |
 | TPI Patient Medication Profile Information Update | [MedicationDispense](MedicationDispense) | system/MedicationDispense.write | COMPAP, EDAP, EMR, HA-BPMH, In-Patient, MDS, Pharmacy |
-| TPM Profile Mailing Request | [MedicationStatement](MedicationStatement) | | COMPAP, EMR, Pharmacy |
+| TPM Profile Mailing Request | [MedicationStatement](MedicationStatement) | system/MedicationStatement.read | COMPAP, EMR, Pharmacy |
 | TPN Patient Name Search | [Patient](Patient) | system/Patient.read | COMPAP, EDAP, In-Patient, MDS, Pharmacy |
 | TRP Patient Medication Profile Request | [MedicationStatement](MedicationStatement) | system/MedicationStatement.read | COMPAP, EDAP, EMR, HA-BPMH, HAP, HA-Viewer, In-Patient, MDS, Pharmacy |
 | TRR Patient Medication Profile Request (Most Recent 15) | [MedicationStatement](MedicationStatement) | system/MedicationStatement.read | COMPAP, EDAP, EMR, HAP, In-Patient, MDS, Pharmacy |

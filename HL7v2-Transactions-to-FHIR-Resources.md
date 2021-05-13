@@ -27,3 +27,8 @@ This table maps the HL7v2 PharmaNet Transactions to FHIR Resources
 | TRR | Patient Recent Meds Profile | [MedicationStatement](MedicationStatement) |
 | TRS | Patient Medication Profile | [MedicationStatement](MedicationStatement) |
 | TRX | Prescriptions | [MedicationRequest](MedicationRequest) |
+
+##Mapping Challenges
+As you can imagine mapping the concept of a Profile was challenging. We made the decision to map Adverse Reactions, DUE lookups, etc agains the patient's medication profile and mapped that to the FHIR Resource concept of MedicationStatement. While this does overload that resource scope, it simplifies the API structure by not introducing AdverseEvent resource and others.  
+
+

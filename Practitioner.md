@@ -17,10 +17,23 @@ This HL7 FHIR-compliant resource representing a person who is directly or indire
 The resource endpoint examines the HL7-v2 transaction type submitted and then applies a permissions check, examining the access token provided to ensure that the calling client applications has obtained the correct permissions to allow the request to be processed. If not an HTTP 40x Error Code will be returned, without any HL7-v2 response payload. The permission scopes are based on SMART on FHIR specifications.
 
 
-## Example TIP.00.50 Request
-
-```code
-TBD
+## Example TIP_00_REQUEST - 449126
+ 
+ Prescriber Identification request message
+ 
+ Transaction: TIP (00 / 50)
+ Source: PNET R70 
+ Date: October 21, 2014
+ 
+Comments:
+   1. userID - must be replaced with the actual authenticated ID of an individual user
+ 
+```bash
+MSH|^~\&|1234567|1234567||ERXPP||userID:192.168.0.1|ZPN|449126|P|2.1||
+ZZZ|TIP||449126|P1|nnnnnnnnnn|||||ZZZ1^
+ZCA||70|00|AR|05|
+ZCB|BC00000I10|140819|449126
+ZPH|P1|12615|||||||||||||||
 ```
 
 ## The REST HL7 FHIR DocumentReference request using HTTP POST

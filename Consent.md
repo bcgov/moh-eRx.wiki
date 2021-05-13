@@ -13,7 +13,7 @@ For PharmaNet, a patient can protect their medication profile using a protective
 
 | PharmaNet Interaction |  Version | Hl7-v2 Request | Required System Scope |
 | ------ | ------ | ------ | ----- |
-| Patient Keyword Maintenance TCP.00.50 | PNet-R70.5 | TCP-00_REQUEST | system/Consent.write, or user/Consent.write |
+| Patient Keyword Maintenance TCP.00.50 | PNet-R70.5 | TCP-00_REQUEST | system/Consent.write |
 
 ## Permissions
 

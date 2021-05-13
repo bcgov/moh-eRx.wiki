@@ -16,7 +16,7 @@ This table maps the HL7v2 PharmaNet Transactions to FHIR Resources
 | TID | Patient Identification Request | [Patient](Patient) |
 | TIL | Location Details | [Location](Location) |
 | TIP | Prescriber Identification | [Practitioner](Practitioner) |
-| TMU | Medication Update | |
+| TMU | Medication Update | [MedicationDispense](MedicationDispense) |
 | TPA | Patient Address Update | [Patient](Patient) |
 | TPH | Patient PHN Assignment | [Patient](Patient) |
 | TPI | Patient Profile Updates | [MedicationStatement](MedicationStatement) |

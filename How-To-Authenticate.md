@@ -20,3 +20,18 @@ curl --request POST \
 
 
 ```
+
+The signed JWT should contain the following structure, and has been signed by the certificate (private key) issued. 
+
+```json
+{
+    "sub": "pharmanet_client",
+    "iss": "https://dev.oidc.gov.bc.ca/auth/realms/ff09qn3f",
+    "aud":  "pharmanet",
+    "exp": "1621299999"
+}
+
+    
+
+}
+```

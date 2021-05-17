@@ -30,8 +30,4 @@ The signed JWT should contain the following structure, and has been signed by th
     "aud":  "pharmanet",
     "exp": "1621299999"
 }
-
-    
-
-}
 ```

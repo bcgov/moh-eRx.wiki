@@ -1,0 +1,22 @@
+Before any client application can call the PharmaNet APIs, it must acquire and authorization token. It obtains this by authenticating with the Pharmanet Identity and Access Management platform using OAuth 2.0 Client Credentials Grant with Signed JWTs. 
+
+## Example Call 
+The following is a cUrl call to get an access token. It takes as a parameter, among others, a signed JSon Web Token using a Web Signature. The signing is done using a private key that the client application context has access to. The IAM system knows the public key that is used to sign this Json Web Token. 
+
+```bash
+YOUR_CLIENT_ID=test_client
+YOUR_CLIENT_SECRET={client_secret}
+YOUR_SIGNED_JWT={Base64-encoded signed JWT}
+
+curl --request POST \
+  --url 'https://IAM_DOMAN/oauth/token' \
+  --header 'content=type: application/x-www-form-urlencoded' \
+  --data grant_type=client_credentials \
+  --data client_id=YOUR_CLIENT_ID \
+  --data client_secret=YOUR_CLIENT_SECRET \
+  --data scope='openid audience system/MedicationRequest.write'
+  --data client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer
+  --data client_assertion={YOUR_SIGNED_JWT}
+
+
+```

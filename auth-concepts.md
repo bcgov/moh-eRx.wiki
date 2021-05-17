@@ -2,9 +2,11 @@
 
 To call PharmaNet in support of electronic prescribing, your application must acquire an access token from the PharmaNet identity platform, an [OAuth2](https://oauth.net/2/) compliant identity and authorization server.  The access token contains information about your application and the permissions it has been granted to access the resources and APIs available.  To get an access token, your application must be registered with the PharmaNet identity platform.
 
+See [How to Authenticate](How-To-Authenticate)
+
 ## Access Tokens
 
-[Access tokens](https://tools.ietf.org/html/rfc6750) issued contain information (claims) that the APIs use to validate that the calling application has the proper permissions to perform the operation it is requesting.  Your application must always transmit an access token as an HTTP Header entry, as in:
+[Access tokens](https://tools.ietf.org/html/rfc6750) issued to client applications contain information (claims) that the APIs use to validate that the calling application has the proper permissions to perform the operation it is requesting.  Your application must always transmit an access token as an HTTP Header entry, as in:
 
 ```code
 POST https://api.example.org/PharmaNet/v1/RxService/MedicationRequest/ HTTP/1.1

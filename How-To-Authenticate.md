@@ -9,7 +9,7 @@ YOUR_CLIENT_SECRET=your_client_secret
 YOUR_SIGNED_JWT={Base64-encoded signed JWT}
 
 curl --request POST \
-  --url 'https://IAM_DOMAN/oauth/token' \
+  --url 'https://IAM_DOMAIN/oauth/token' \
   --header 'content=type: application/x-www-form-urlencoded' \
   --data grant_type=client_credentials \
   --data client_id=YOUR_CLIENT_ID \

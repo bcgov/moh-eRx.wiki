@@ -73,6 +73,30 @@ Connection: Closed
 }
 ```
 
+## Example using Curl command line tool:
+```bash
+curl --location --request POST 'https://pnet-dev.api.gov.bc.ca/api/v1/Patient' \
+--header 'Content-Type: application/fhir+json; charset=utf-8' \
+--header 'Authorization: Bearer your_bearer_token \
+--data-raw '{
+    "resourceType": "DocumentReference",
+    "masterIdentifier": {
+        "system": "urn:ietf:rfc:3986",
+        "value": "urn:uuid:D8196F60-8E3F-40A6-B5C8-B5680B2C21EC"
+    },
+    "status": "current",
+    "date": "2021-05-25T16:39:30-08:00",
+    "content": [
+        {
+            "attachment": {
+                "contentType": "x-application/hl7-v2+er7",
+                "data": "TVNIfF5+XCZ8MTIzNDU2N3wxMjM0NTY3fHxFUlhQUHwyMDIxLzA1LzIyIDAwOjA5OjIxfHVzZXJJRDoxOTIuMTY4LjAuMXxaUE58NDQzNzY5fFB8Mi4xfHwNWkNBfHw3MHwwMHxBUnwwNXwNWkNCfEJDMDAwMDBJMTB8MTQwNzE1fDQ0Mzc2OQ1aQ0N8fHx8fHx8fHx8MDAwbm5ubm5ubm5ubnwNWlpafFRJRHx8NDQzNzY5fFAxfG5ubm5ubm5ubm58fHwNDQ=="
+            }
+        }
+    ]
+}'
+```
+
 ## Use of "Wet" Electronic Signature
 
 In the future, an electronic signature, in the form of a binary image may, or W3C Digital Signature may be included in the [Prescription Record Request](MedicationRequest) Interaction.

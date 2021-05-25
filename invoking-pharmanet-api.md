@@ -77,7 +77,7 @@ Connection: Closed
 ```bash
 curl --location --request POST 'https://pnet-dev.api.gov.bc.ca/api/v1/Patient' \
 --header 'Content-Type: application/fhir+json; charset=utf-8' \
---header 'Authorization: Bearer your_bearer_token \
+--header 'Authorization: Bearer your_bearer_token' \
 --data-raw '{
     "resourceType": "DocumentReference",
     "masterIdentifier": {

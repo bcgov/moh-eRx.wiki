@@ -47,7 +47,7 @@ The signed JWT should contain the following structure, and has been signed by th
 
 ### Signing the JWT
 
-Keycloak generates a Java-proprietary keystore file (JKS) which has the private keys for signing.  Unless your client is using Java, you will need to convert this to a certifate format using keytool.
+Keycloak generates a Java-proprietary keystore file (JKS) which has the private key for signing.  Unless your client is using Java, you will need to convert this to a certificate format using keytool:
 
 ```bash
 keytool -importkeystore -srckeystore <jks_file_name.jks> -destkeystore <pk12_file_name.p12> -srcstoretype JKS -deststoretype PKCS12 -deststorepass <password>

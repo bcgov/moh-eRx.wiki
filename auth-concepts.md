@@ -101,7 +101,7 @@ The following illustrates an example access_token with system access scope for s
   "exp": 1596585622,
   "nbf": 0,
   "iat": 1596585022,
-  "iss": "https://sso-dev.pathfinder.gov.bc.ca/auth/realms/ff09qn3f",
+  "iss": "https://example.org/auth/v2_pos",
   "aud": "pharmanet",
   "sub": "90c61a77-e7dc-4f6b-a01f-0019497d3675",
   "typ": "Bearer",

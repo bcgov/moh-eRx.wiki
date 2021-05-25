@@ -34,6 +34,21 @@ In future, the permissions determined to be granted to your application will be 
 
 Our recommendation is to use existing authentication and authorization software libraries that adhere to the OAuth2 standards and support [Open ID Connect](https://openid.net/connect/), and can process access tokens and automatically add them into HTTP request headers for you with directives.
 
+For production access, the policy requires a signed JWT or X.509 client certificate to authenticate.  For test environments a client ID plus a client secret, following OAuth2 client credentials grant flow is sufficient. You must be assigned a client_id and client_secret to get started. 
+
+### Example curl request to authenticate and get an Access Token for calling Patient APIs:
+
+```bash
+curl --location --request POST 'https://example.org/auth/realms/v2_pos/protocol/openid-connect/token' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'grant_type=client_credentials' \
+--data-urlencode 'client_id=your-client-id-goes-here' \
+--data-urlencode 'audience=pharmanet' \
+--data-urlencode 'scope=openid audience system/Patient.write system/Patient.read' \
+--data-urlencode 'client_secret=your-client-secret-goes-here'
+```
+For the above to work, you will need the URL of the token endpoint, your client_id and your client_secret.
+
 ## Access Scopes
 
 Accessing the resources and services requires that the access token supplied in the request include the necessary OAuth2 access scopes. These correspond directly to the FHIR resource types adopted in this specification. The goal is to, in future, add, FHIR R4 JSON as an accepted content-type to the resource endpoints without needing to modify the authorization controls.

@@ -1,6 +1,6 @@
 Before any client application can call the PharmaNet APIs, it must acquire and authorization token. It obtains this by authenticating with the Pharmanet Identity and Access Management platform using OAuth 2.0 Client Credentials Grant with Signed JWTs. 
 
-## Example Call using Client Credentials Grant OAuth2 flow
+## Example Call using OAuth2 Client Credentials Grant
 This cUrl example shows how you might authenticate and get an Access token for making calls to the Patient API:
 
 ```bash
@@ -44,3 +44,13 @@ The signed JWT should contain the following structure, and has been signed by th
     "exp": "1621299999"
 }
 ```
+
+### Signing the JWT
+
+Keycloak generates a Java-proprietary keystore file (JKS) which has the private keys for signing.  Unless your client is using Java, you will need to convert this to a certifate format using keytool.
+
+```bash
+keytool -importkeystore -srckeystore <jks_file_name.jks> -destkeystore <pk12_file_name.p12> -srcstoretype JKS -deststoretype PKCS12 -deststorepass <password>
+```
+
+Once you have converted it to a p12 format, you can then use it to sign the generated JWT, as shown above, then send the signed JWT as Base64 encoded data in the client_assertion field, as the Curl example, above shows. 

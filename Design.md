@@ -109,10 +109,6 @@ Example:
 https:/pnet.api.example.org/api/v1/MedicationStatement
 ```
 
-#### Interaction Scope
-
-TBD
-
 ### Use of HTTP
 
 Transmitting PharmaNet transaction over HTTPs uses the standard HTTP/1.1 protocol (RFC 2616) as a transport mechanism that will transfer the Base 64 encoded (pipe and carrot: '|^') structured HL7 message stream as an HL7 FHIR JSON DocumentReference attachment. For successful transactions, with HTTP response codes of 2xx, a HL7 FHIR JSON DocumentReference with the  HL7-v2 response is returned. For any API captured HTTP Errors, the HTTP error is returned with the body as simple JSON or plain text describing the error.

@@ -31,4 +31,3 @@ The PharmaNet system supports a large number of message-based services that are 
 To cross-reference these HL7 version 2 interactions to the HL7 FHIR Resource URI, see the following:
 
 - [Pharmanet R70 Interactions](R70-Interactions)
-- [PharmaNet V3.1 Interactions](V3-Interactions)

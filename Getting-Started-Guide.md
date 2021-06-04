@@ -20,6 +20,6 @@ To start developing with the PharmaNet API, you will need to apply.
 
 ## How to Authenticate
 
-As stated, the PharmaNet API requires each application to authenticate with an OAuth2 standards compliant Identity Access Management service. At the outset, it supports the client credentials grant flow, which is essentially a system account. 
+As stated, the PharmaNet API requires each application to authenticate with an OAuth2 standards compliant Identity Access Management service. At the outset, it supports the client credentials grant flow with signed JWT, which is essentially a system account. 
 
 

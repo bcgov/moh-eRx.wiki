@@ -21,7 +21,7 @@ Where for this example URL:
 
 ## Example Request/Response Flow
 
-![MedicationStatement_Flow](../diagrams/out/PNet_MedicationStatement_Flow.png)
+![MedicationStatement_Flow](https://github.com/bcgov/moh-eRx/blob/master/docs/diagrams/out/PNet_MedicationStatement_Flow.png)
 
 ## Example Request
 

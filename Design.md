@@ -34,10 +34,10 @@ The approach is a pragmatic one, where we ask the vendor community to go on a jo
 - Use micro service design pattern for maximum elasticity and scale.
 - APIs are self-documented using OpenAPI (fka Swagger) and will include ability to pass Bearer Token as Authorization.
 - APIs will be testable/trialed using TEST environment, a base domain similar to production but using fictitious data.
-- APIs will be versioned, with previous versions as part of the base URI, for example (not a real endpoint):
+- APIs will be versioned, with previous versions as part of the base URI, for example):
 
 ```bash
-    https://moh.api.gov.bc.ca/PharmaNet/MedicationService/v1/
+    https://pnet.api.gov.bc.ca/api/v1/Medication
 ```
 
 Some of features of the design are adopted or adapted from the [HL7 FHIR RESTful API specification](https://www.hl7.org/fhir/http.html#3.1.0).

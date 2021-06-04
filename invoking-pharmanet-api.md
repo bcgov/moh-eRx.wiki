@@ -2,7 +2,7 @@
 
 To access the PharmaNet interaction resources, you call and specify the resource URL corresponding to the interaction your application wishes to invoke using only HTTP POST operations when submitting HL7-v2 in a FHIR DocumentReference resource over HTTPS.
 
-Unlike a pure RESTful interface, all HL7-v2 interactions are submitted with HTTP POST, with the content type, or Mime-Type set as `Content-Type: application/fhir+json`, and with top-level resource type of DocumentReference as per the recommendation by HL7 when submitting HL7-v2 messages. The HL7-v2 message is added to the FHIR DocumentResource attachment as `"data"`, [base64](https://datatracker.ietf.org/doc/html/rfc4648#section-4) encoded.
+Unlike a pure RESTful interface, all HL7-v2 interactions are submitted with HTTP POST, with the content type, or Mime-Type set as `Content-Type: application/fhir+json`, and with top-level resource type of DocumentReference as per the recommendation by HL7 when submitting HL7-v2 messages. The HL7-v2 message is added to the FHIR DocumentResource attachment as `"data"`, encoded as standard IETF RFC 4648 [base64](https://datatracker.ietf.org/doc/html/rfc4648#section-4) encoding, and not the variant base64url encoding scheme.
 
 All PharmaNet API request use the following basic URL pattern:
 

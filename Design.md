@@ -100,13 +100,13 @@ An interaction is a request/response pairing, with two HL7-v2 messages contained
 The structure [EBNF]("https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form") of the endpoint Resource URI is:
 
 ```code
-endpoint-uri  ::= 'https://' domain-name '/PharmaNet/' service-name '/' api-version '/' resource-type ;
+endpoint-uri  ::= 'https://' domain-name '/api/' +  api-version '/' resource-type ;
 ```
 
 Example:
 
 ```code
-https:/api.example.org/PharmaNet/MedicationService/v1/MedicationStatement
+https:/pnet.api.example.org/api/v1/MedicationStatement
 ```
 
 #### Interaction Scope

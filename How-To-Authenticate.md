@@ -17,19 +17,12 @@ curl --location --request POST 'https://keycloak.hlth.gov.bc.ca/auth/realms/v2_p
 The following is a cUrl call to get an access token. It takes as a parameter, among others, a signed JSon Web Token using a Web Signature. The signing is done using a private key that the client application context has access to. The IAM system knows the public key that is used to sign this Json Web Token. 
 
 ```bash
-YOUR_CLIENT_ID=your_client_id
-YOUR_CLIENT_SECRET=your_client_secret
-YOUR_SIGNED_JWT={Base64-encoded signed JWT}
-
-curl --request POST \
-  --url 'https://IAM_DOMAIN/oauth/token' \
-  --header 'content=type: application/x-www-form-urlencoded' \
-  --data grant_type=client_credentials \
-  --data client_id=YOUR_CLIENT_ID \
-  --data client_secret=YOUR_CLIENT_SECRET \
-  --data scope='openid audience system/MedicationRequest.write'
-  --data client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer
-  --data client_assertion={YOUR_SIGNED_JWT}
+curl --location --request POST 'https://keycloak.hlth.gov.bc.ca/auth/realms/v2_pos/protocol/openid-connect/token' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer' \
+--data-urlencode 'grant_type=client_credentials' \
+--data-urlencode 'scope=openid system/Patient.read' \
+--data-urlencode 'client_assertion=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJwbmV0LWNsaWVudCIsInN1YiI6InBuZXQtY2xpZW50IiwiYXVkIjoiaHR0cHM6Ly9kZXYub2lkYy5nb3YuYmMuY2EvYXV0aC9yZWFsbXMvZmYwOXFuM2YvcHJvdG9jb2wvb3BlbmlkLWNvbm5lY3QvdG9rZW4iLCJqdGkiOiI1NTNmMDZkOC0yYjEzLTQ1NmItOTRjZS0yOWZiZjAyN2U3N2UiLCJpYXQiOjE2MjYzNjY5NDgsImV4cCI6MTYyNjM2Nzg0OH0.XL9OuYAy68GJ99a6xrOVaQzdMCqURQUOZZRdVh29UJukZz-RuNcF8EywfqLtnjG2HX5XJdDKsdywqVEKeH7ok47XT2lY246o95AJ2yIrDsSVJgwVbcsRs2w7tp58IC7nwJgfsTyqZfmi3BOzAW0uZRUViVgFoQuCR4OdRdD81_0wp3eOES56y8pmBepJeHN4YiRAEhEtHiBNxeeWRSbCYnMMVbFYWGn3EQ7ggU0RfGSnIUh61YY6j0V76HiZjgr6mR5-1ZhfgAYOMWyxdrhUZCLng0cgdDvvhyKkJ1Z2B3o0Nlppe1aQTjOaGuASoI9aLqet9IyIoSrY7qoJ8sxaUQ'
 
 
 ```
@@ -68,32 +61,10 @@ A JWT assertion must contain the REQUIRED claims listed below.
 | iat |
 [OPTIONAL] Time at which the JWT was issued. |
 
-### Example Curl request to authenticate using a Signed JSON Web Token (JWT):
-
-```bash
-curl --location --request POST 'https://keycloak.hlth.gov.bc.ca/auth/realms/v2_pos/protocol/openid-connect/token' \
---header 'Content-Type: application/x-www-form-urlencoded' \
---data-urlencode 'client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer' \
---data-urlencode 'grant_type=client_credentials' \
---data-urlencode 'scope=openid system/MedicationRequest.write' \
---data-urlencode 'client_assertion=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJwbmV0LWNsaWVudCIsInN1YiI6InBuZXQtY2xpZW50IiwiYXVkIjoiaHR0cHM6Ly9kZXYub2lkYy5nb3YuYmMuY2EvYXV0aC9yZWFsbXMvZmYwOXFuM2YvcHJvdG9jb2wvb3BlbmlkLWNvbm5lY3QvdG9rZW4iLCJqdGkiOiI1NTNmMDZkOC0yYjEzLTQ1NmItOTRjZS0yOWZiZjAyN2U3N2UiLCJpYXQiOjE2MjYzNjY5NDgsImV4cCI6MTYyNjM2Nzg0OH0.XL9OuYAy68GJ99a6xrOVaQzdMCqURQUOZZRdVh29UJukZz-RuNcF8EywfqLtnjG2HX5XJdDKsdywqVEKeH7ok47XT2lY246o95AJ2yIrDsSVJgwVbcsRs2w7tp58IC7nwJgfsTyqZfmi3BOzAW0uZRUViVgFoQuCR4OdRdD81_0wp3eOES56y8pmBepJeHN4YiRAEhEtHiBNxeeWRSbCYnMMVbFYWGn3EQ7ggU0RfGSnIUh61YY6j0V76HiZjgr6mR5-1ZhfgAYOMWyxdrhUZCLng0cgdDvvhyKkJ1Z2B3o0Nlppe1aQTjOaGuASoI9aLqet9IyIoSrY7qoJ8sxaUQ'
-```
-
-The client_assertion contains a standard Base64 Token of the signed JWT. You sign the JWT created using your private key and any of the following signing algorithms: RS256, RS384, or RS512. 
+The client_assertion contains a standard Base64 version of the signed JWT. You sign the JWT created using your private key and any of the following signing algorithms: RS256, RS384, or RS512. 
 
 For details on how to Generate the Signed JWT and Make the OAuth 2.0 OIDC authentication call, see the example client, written in C# .NET 5 at: https://github.com/bcgov/moh-eRx/tree/dev/Client
 
-### Example curl request to authenticate and get an Access Token for calling the APIs:
 
-```bash
-curl --location --request POST 'https://keycloak.hlth.gov.bc.ca/auth/realms/v2_pos/protocol/openid-connect/token' \
---header 'Content-Type: application/x-www-form-urlencoded' \
---data-urlencode 'grant_type=client_credentials' \
---data-urlencode 'client_id=your-client-id-goes-here' \
---data-urlencode 'audience=pharmanet' \
---data-urlencode 'scope=openid audience system/Patient.write system/Patient.read' \
---data-urlencode 'client_secret=your-client-secret-goes-here'
-```
-For the above to work, you will need the URL of the token endpoint,  client_id and your client_secret.
 
 

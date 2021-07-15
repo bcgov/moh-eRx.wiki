@@ -53,6 +53,22 @@ For the Signed JWT approach, it follows the standards of a JWT for OAuth 2.0 aut
 ```
 The 'sub' and 'iss' are set to your client_id value. The 'aud' audience is set to the Keycloak Authorization Server's token endpoint.
 
+A JWT assertion must contain the REQUIRED claims listed below.
+| ----- | ----- |
+| Claim | Description |
+iss
+[REQUIRED] Issuer. This must contain the client_id of the OAuth client.
+sub
+[REQUIRED] Subject. This must contain the client_id of the OAuth client.
+aud
+[REQUIRED] Audience. A value that identifies the authorization server as an intended audience. The authorization server must verify that it is an intended audience for the token. The audience should be the URL of the authorization server's token endpoint.
+jti
+[REQUIRED] JWT ID. A unique identifier for the token, which can be used to prevent reuse of the token. These tokens must only be used once unless conditions for reuse were negotiated between the parties; any such negotiation is beyond the scope of this specification.
+exp
+[REQUIRED] Expiration time on or after which the JWT must not be accepted for processing.
+iat
+[OPTIONAL] Time at which the JWT was issued.
+
 ### Example Curl request to authenticate using a Signed JSON Web Token (JWT):
 
 ```bash

@@ -7,7 +7,7 @@
   * [Electronic Signatures](electronic-signatures)
 * Authentication and Access
   * [Authentication/Authorization Concepts](auth-concepts)
-  * [How to Authenticate](authenticate)
+  * [How to Authenticate](how-to-authenticate)
   * [Scopes for System Profiles](Scopes-by-System-Profiles)
   * [Transaction Access by System Profile](Access-by-System-Profile)
 * [HL7v2 Transactions to FHIR Resources](HL7v2-Transactions-to-FHIR-Resources)

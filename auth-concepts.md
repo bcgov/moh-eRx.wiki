@@ -56,7 +56,7 @@ The 'sub' and 'iss' are set to your client_id value. The 'aud' audience is set t
 ### Example Curl request to authenticate using a Signed JSON Web Token (JWT):
 
 ```bash
-curl --location --request POST 'https://dev.oidc.gov.bc.ca/auth/realms/ff09qn3f/protocol/openid-connect/token' \
+curl --location --request POST 'https://keycloak.hlth.gov.bc.ca/auth/realms/v2_pos/protocol/openid-connect/token' \
 --header 'Content-Type: application/x-www-form-urlencoded' \
 --data-urlencode 'client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer' \
 --data-urlencode 'grant_type=client_credentials' \
@@ -71,7 +71,7 @@ For details on how to Generate the Signed JWT and Make the OAuth 2.0 OIDC authen
 ### Example curl request to authenticate and get an Access Token for calling the APIs:
 
 ```bash
-curl --location --request POST 'https://example.org/auth/realms/v2_pos/protocol/openid-connect/token' \
+curl --location --request POST 'https://keycloak.hlth.gov.bc.ca/auth/realms/v2_pos/protocol/openid-connect/token' \
 --header 'Content-Type: application/x-www-form-urlencoded' \
 --data-urlencode 'grant_type=client_credentials' \
 --data-urlencode 'client_id=your-client-id-goes-here' \

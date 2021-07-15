@@ -32,11 +32,43 @@ In future, the permissions determined to be granted to your application will be 
 
 ## Getting an access token
 
-Our recommendation is to use existing authentication and authorization software libraries that adhere to the OAuth2 standards and support [Open ID Connect](https://openid.net/connect/), and can process access tokens and automatically add them into HTTP request headers for you with directives.
+Our recommendation is to use existing authentication and authorization software libraries that adhere to the OAuth 2.0 standards and support [Open ID Connect](https://openid.net/connect/), and can process access tokens and automatically add them into HTTP request headers for you with directives.
 
-For production access, the policy requires a signed JWT or X.509 client certificate to authenticate.  For test environments a client ID plus a client secret, following OAuth2 client credentials grant flow is sufficient. You must be assigned a client_id and client_secret to get started. 
+For production access, the policy requires a signed JWT or X.509 client certificate to authenticate.  For test environments using an assigned client ID plus a provided client secret that follows OAuth 2.0 client credentials grant flow is sufficient. You must be assigned a client_id and client_secret to get started.  
 
-### Example curl request to authenticate and get an Access Token for calling Patient APIs:
+For the Signed JWT approach, it follows the standards of a JWT for OAuth 2.0 authentication which would look something like this:
+```code
+{
+  "alg": "RS256",
+  "typ": "JWT"
+}
+{
+  "iss": "client-id-goes-here",
+  "sub": "client-id-goes-here",
+  "aud": "https://keycloak.hlth.gov.bc.ca/auth/realms/v2_pos/protocol/openid-connect/token",
+  "jti": "553f06d8-2b13-456b-94ce-29fbf027e77e",
+  "iat": 1626366948,
+  "exp": 1626367848
+}
+```
+The 'sub' and 'iss' are set to your client_id value. The 'aud' audience is set to the Keycloak Authorization Server's token endpoint.
+
+### Example Curl request to authenticate using a Signed JSON Web Token (JWT):
+
+```bash
+curl --location --request POST 'https://dev.oidc.gov.bc.ca/auth/realms/ff09qn3f/protocol/openid-connect/token' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer' \
+--data-urlencode 'grant_type=client_credentials' \
+--data-urlencode 'scope=openid system/MedicationRequest.write' \
+--data-urlencode 'client_assertion=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJwbmV0LWNsaWVudCIsInN1YiI6InBuZXQtY2xpZW50IiwiYXVkIjoiaHR0cHM6Ly9kZXYub2lkYy5nb3YuYmMuY2EvYXV0aC9yZWFsbXMvZmYwOXFuM2YvcHJvdG9jb2wvb3BlbmlkLWNvbm5lY3QvdG9rZW4iLCJqdGkiOiI1NTNmMDZkOC0yYjEzLTQ1NmItOTRjZS0yOWZiZjAyN2U3N2UiLCJpYXQiOjE2MjYzNjY5NDgsImV4cCI6MTYyNjM2Nzg0OH0.XL9OuYAy68GJ99a6xrOVaQzdMCqURQUOZZRdVh29UJukZz-RuNcF8EywfqLtnjG2HX5XJdDKsdywqVEKeH7ok47XT2lY246o95AJ2yIrDsSVJgwVbcsRs2w7tp58IC7nwJgfsTyqZfmi3BOzAW0uZRUViVgFoQuCR4OdRdD81_0wp3eOES56y8pmBepJeHN4YiRAEhEtHiBNxeeWRSbCYnMMVbFYWGn3EQ7ggU0RfGSnIUh61YY6j0V76HiZjgr6mR5-1ZhfgAYOMWyxdrhUZCLng0cgdDvvhyKkJ1Z2B3o0Nlppe1aQTjOaGuASoI9aLqet9IyIoSrY7qoJ8sxaUQ'
+```
+
+The client_assertion contains a standard Base64 Token of the signed JWT. You sign the JWT created using your private key and any of the following signing algorithms: RS256, RS384, or RS512. 
+
+For details on how to Generate the Signed JWT and Make the OAuth 2.0 OIDC authentication call, see the example client, written in C# .NET 5 at: https://github.com/bcgov/moh-eRx/tree/dev/Client
+
+### Example curl request to authenticate and get an Access Token for calling the APIs:
 
 ```bash
 curl --location --request POST 'https://example.org/auth/realms/v2_pos/protocol/openid-connect/token' \
@@ -47,7 +79,7 @@ curl --location --request POST 'https://example.org/auth/realms/v2_pos/protocol/
 --data-urlencode 'scope=openid audience system/Patient.write system/Patient.read' \
 --data-urlencode 'client_secret=your-client-secret-goes-here'
 ```
-For the above to work, you will need the URL of the token endpoint, your client_id and your client_secret.
+For the above to work, you will need the URL of the token endpoint,  client_id and your client_secret.
 
 ## Access Scopes
 

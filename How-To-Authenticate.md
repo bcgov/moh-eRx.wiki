@@ -46,8 +46,10 @@ For the Signed JWT approach, it follows the standards of a JWT for OAuth 2.0 aut
 The 'sub' and 'iss' are set to your client_id value. The 'aud' audience is set to the Keycloak Authorization Server's token endpoint.
 
 A JWT assertion must contain the REQUIRED claims listed below.
+
 | ----- | ----- |
 | Claim | Description |
+| ----- | ------ |
 | iss |
 [REQUIRED] Issuer. This must contain the client_id of the OAuth client. |
 | sub |

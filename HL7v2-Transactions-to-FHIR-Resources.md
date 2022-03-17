@@ -29,6 +29,6 @@ This table maps the HL7v2 PharmaNet Transactions to FHIR Resources
 | TRX | Prescriptions | [MedicationRequest](MedicationRequest) |
 
 ## Mapping Challenges
-As you can imagine mapping the concept of some of the PharmaNet concept such as Patient [Medication] Profile was challenging. We made the decision to map TIP Adverse Reactions, DUE lookups, etc., all part of the patient's profile, to the FHIR Resource of MedicationStatement. While this does overload that resource scope, it simplifies the API structure by not introducing the FHIR AdverseEvent resource and others.  
+As you can imagine mapping the concept of some of the PharmaNet concept such as Patient [Medication] Profile was challenging. We made the decision to map TPI Adverse Reactions, DUE lookups, etc., all part of the patient's profile, to the FHIR Resource of MedicationStatement. While this does overload that resource scope, it simplifies the API structure by not introducing the FHIR AdverseEvent resource and others.  
 
 

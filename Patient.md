@@ -14,7 +14,7 @@ The data in the Resource covers the "who" information about the patient: its att
 | Patient Identification Query | PNet-R70.5 | TID_00 | system/Patient.read |
 | Patient Address Update | PNet-R70.5 | TPA_00 | system/Patient.write |
 | Assign Personal Health Number | PNet-R70.5 | TPH_00 | system/Patient.write |
-| Patient Profile Information Update |PNet-R70.5 | TPI_00 | system/Patient.write |
+| Patient Medication Profile Information Update |PNet-R70.5 | TPI_00 | system/Patient.write |
 | Patient Profile Mailing Request | PNet-R70.5 | TPM_00 | system/Patient.read |
 | Patient Name Search | PNet-R70.5 | TPN_00| system/Patient.read |
 

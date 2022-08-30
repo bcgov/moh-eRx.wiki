@@ -16,7 +16,7 @@ The payload of a MedicationDispense request contains an HL7 FHIR compliant Docum
 | ------ | ------ | ------ | ----- |
 | Medication Update | PNet-R70.5 | TMU_01_REQUEST | system/MedicationDispense.write |
 | Medication Update Reversal  | PNet-R70.5 | TMU_11_REQUEST | system/MedicationDispense.write |
-| Patient Medication Profile Update (Dispense Cancellation) | PNet-R70.5 | TPI_00_REQUEST | system/MedicationDispense.write |
+| Patient Medication Profile Update (Add Dispense Comments and Dispense Cancellation) | PNet-R70.5 | TPI_00_REQUEST | system/MedicationDispense.write |
 
 ## Permissions
 

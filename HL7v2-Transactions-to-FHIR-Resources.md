@@ -20,7 +20,7 @@ This table maps the HL7v2 PharmaNet Transactions to FHIR Resources
 | TPA | Patient Address Update | [Patient](Patient) |
 | TPH | Patient PHN Assignment | [Patient](Patient) |
 | TPI | Patient Profile Updates | [MedicationStatement](MedicationStatement) |
-| TPI | Dispense Cancellation | [MedicationDispense](MedicationDispense) |
+| TPI | Dispense Cancellation | [MedicationDispense](MedicationDispense) or (Patient) |
 | TPM | Profile Mailing Request | [MedicationStatement](MedicationStatement) |
 | TPN | Patient Name Search | [Patient](Patient) |
 | TRP | Patient Profile Requests | [MedicationStatement](MedicationStatement) |

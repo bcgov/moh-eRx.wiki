@@ -1,7 +1,7 @@
 The following table shows the OAuth2 scopes required for a system profile. The system should request the scopes they need for the specific transaction being called. All available scopes will not always be provided in the Access Token by default.
 
 | Authorization Scope | COMPAP | EDAP | EMR | HA-BPMH | HAP | HA-Viewer | In-Patient | MDS | Pharmacy |
-| ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ----- |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | openid | M | M | M | M | M | M | M | M | M |
 | system/[Claim](Claim).read | - | - | - | - | - | - | - | Yes | Yes |
 | system/[Claim](Claim).write | - | - | - | - | - | - | - | Yes | Yes |

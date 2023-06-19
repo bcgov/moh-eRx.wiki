@@ -9,14 +9,14 @@
                     --> [yes] "Forward HL7-v2 Message to PharmaNet"
                     --> "Return Response from PharmaNet Proxy"
                     --> (*)
-                    else 
+                    else
                     --> [no] "Return 401 Unauthorized"
                     --> (*)
                     endif
-                else 
+                else
                 --> [no] "Return 401 Unauthorized"
                 endif
-        else 
+        else
         --> [no] "Return 401 Unauthorized"
         --> (*)
         endif

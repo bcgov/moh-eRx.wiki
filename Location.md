@@ -7,18 +7,13 @@ This HL7 FHIR-compliant resource endpoint providing details and position informa
 ```javascript
 "contentType": "x-application/hl7-v2+er7"
 ```
+
 | PharmaNet Interaction | Version | Hl7-v2 Request | Required System Scope |
-| ------ | ------ | ------ | ----- |
+| --- | --- | --- | --- |
 | Get Location Details TIL.00.50 | PNet-R70.5 | TIL_00_REQUEST | system/Location.read, or user/Location.read |
 
-
-## Permissions
-
-The resource endpoint examines the HL7-v2 transaction type submitted and then applies a permissions check, examining the access token provided to ensure that the calling client applications has obtained the correct permissions to allow the request to be processed. If not an HTTP 40x Error Code will be returned, without any HL7-v2 response payload. The permission scopes are based on SMART on FHIR specifications.
-
-
-
 ## Example TIL.00.50 Request
+
 ```bash
 MSH|^~\&|1234567|1234567||EMRMD|||userID:192.168.0.1|ZPN|1111|P|2.1||
 ZCA||70|00|MA|01|
@@ -32,7 +27,7 @@ ZZZ|TIL||1111|P1|nnnnnnnnnn|||||ZZZ1
 The following illustrates an example TIL_00.50 Request message formulated into an HTTP POST containing a body of type HL7 FHIR DocumentReference JavaScript Object Notation (JSON):
 
 ```code
-POST https://api.example.org/PharmaNet/LocationService/v1/Location HTTP/1.1
+POST https://pharmanet-api.example.org/api/v1/Location HTTP/1.1
 Date: Tue, 04 Aug 2020 21:58:33 GMT
 Content-Type: application/fhir+json
 Content-Length: 538
@@ -41,10 +36,10 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI4NmRlMD
 {
     "resourceType": "DocumentReference",
     "masterIdentifier": {
-        "system" : "urn:ietf:rfc:3986",
+        "system": "urn:ietf:rfc:3986",
         "value": "urn:uuid:D8196F60-8E3F-40A6-B5C8-B5680B2C21EC"
-        },
-    "status" : "current",
+    },
+    "status": "current",
     "date": ""2020-08-13:32:12Zå",
     "content": [{
         "attachment": {

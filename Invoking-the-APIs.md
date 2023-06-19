@@ -1,6 +1,6 @@
 # Calling the PharmaNet APIs
 
-To access the PharmaNet interaction resources, you call and specify the resource URL corresponding to the interaction your application wishes to invoke using only HTTP POST operations when submitting HL7-v2 in a FHIR DocumentReference resource over HTTPS.
+To access the PharmaNet interaction resources, you must specify the resource URL corresponding to the interaction your application wishes to invoke using only HTTP POST operations when submitting HL7-v2 in a FHIR DocumentReference resource over HTTPS.
 
 Unlike a pure RESTful interface, all HL7-v2 interactions are submitted with HTTP POST, with the content type, or Mime-Type set as `Content-Type: application/fhir+json`, and with top-level resource type of DocumentReference as per the recommendation by HL7 when submitting HL7-v2 messages. The HL7-v2 message is added to the FHIR DocumentResource attachment as `"data"`, encoded as standard IETF RFC 4648 [base64](https://datatracker.ietf.org/doc/html/rfc4648#section-4), and not the modified base64url encoding scheme.
 
@@ -12,16 +12,13 @@ https://api.example.org/api/{version}/{resource}
 
 Where for this example URL:
 
-- ``https://api.example.org`` is the base domain for the PharmaNet API endpoints (this is a fictitious example).
+- `https://api.example.org` is the base domain for the PharmaNet API endpoints (this is a fictitious example).
 - `{version}` is the target service version, for example the initial version will be `v1`.
-- `{resource}` is the resource path, such as:
-  - `MedicationRequest`, or
-  - `MedicationStatement`, or
-  - `Medication`
+- `{resource}` is the resource path, such as `MedicationRequest`, `MedicationStatement`, or `Medication`.
 
 ## Example Request/Response Flow
 
-![MedicationStatement_Flow](https://github.com/bcgov/moh-eRx/blob/master/docs/diagrams/out/PNet_MedicationStatement_Flow.png)
+![MedicationStatement_Flow](images/PNet_HighLevel_MedicationStatement_Flow.png)
 
 ## Example Request
 
@@ -35,10 +32,10 @@ Authorization: Bearer <access_token>
 {
     "resourceType": "DocumentReference",
     "masterIdentifier": {
-        "system" : "urn:ietf:rfc:3986",
+        "system": "urn:ietf:rfc:3986",
         "value": "urn:uuid:D8196F60-8E3F-40A6-B5C8-B5680B2C21EC"
-        },
-    "status" : "current",
+    },
+    "status": "current",
     "date": ""2020-07030T01:09:57Z",
     "content": [{
         "attachment": {
@@ -59,10 +56,9 @@ Content-Type: application/fhir+json
 Content-Length: 152
 Connection: Closed
 
-
 {
     "resourceType": "DocumentReference",
-    "status" : "current",
+    "status": "current",
     "date": ""2020-07030T01:09:58Z",
     "content": [{
         "attachment": {
@@ -73,9 +69,10 @@ Connection: Closed
 }
 ```
 
-## Example using Curl command line tool:
+## Example using curl command line tool
+
 ```bash
-curl --location --request POST 'https://pnet-dev.api.gov.bc.ca/api/v1/Patient' \
+curl --location --request POST 'https://https://pharmanet-api.example.org/api/v1/Patient' \
 --header 'Content-Type: application/fhir+json; charset=utf-8' \
 --header 'Authorization: Bearer your_bearer_token' \
 --data-raw '{
@@ -86,24 +83,22 @@ curl --location --request POST 'https://pnet-dev.api.gov.bc.ca/api/v1/Patient' \
     },
     "status": "current",
     "date": "2021-05-25T16:39:30-08:00",
-    "content": [
-        {
-            "attachment": {
-                "contentType": "x-application/hl7-v2+er7",
-                "data": "TVNIfF5+XCZ8MTIzNDU2N3wxMjM0NTY3fHxFUlhQUHwyMDIxLzA1LzIyIDAwOjA5OjIxfHVzZXJJRDoxOTIuMTY4LjAuMXxaUE58NDQzNzY5fFB8Mi4xfHwNWkNBfHw3MHwwMHxBUnwwNXwNWkNCfEJDMDAwMDBJMTB8MTQwNzE1fDQ0Mzc2OQ1aQ0N8fHx8fHx8fHx8MDAwbm5ubm5ubm5ubnwNWlpafFRJRHx8NDQzNzY5fFAxfG5ubm5ubm5ubm58fHwNDQ=="
-            }
+    "content": [{
+        "attachment": {
+            "contentType": "x-application/hl7-v2+er7",
+            "data": "TVNIfF5+XCZ8MTIzNDU2N3wxMjM0NTY3fHxFUlhQUHwyMDIxLzA1LzIyIDAwOjA5OjIxfHVzZXJJRDoxOTIuMTY4LjAuMXxaUE58NDQzNzY5fFB8Mi4xfHwNWkNBfHw3MHwwMHxBUnwwNXwNWkNCfEJDMDAwMDBJMTB8MTQwNzE1fDQ0Mzc2OQ1aQ0N8fHx8fHx8fHx8MDAwbm5ubm5ubm5ubnwNWlpafFRJRHx8NDQzNzY5fFAxfG5ubm5ubm5ubm58fHwNDQ=="
         }
-    ]
+    }]
 }'
 ```
 
 ## Use of "Wet" Electronic Signature
 
-In the future, an electronic signature, in the form of a binary image may, or W3C Digital Signature may be included in the [Prescription Record Request](MedicationRequest) Interaction.
+In the future, an electronic signature in the form of a binary image or W3C Digital Signature may be included in the [Prescription Record Request](MedicationRequest) interaction.
 
-When a 'wet' signature is required when a prescriber submits a prescription, the FHIR DocumentReference payload will include an extension containing a `signature`  for the electronic signature, specifying its mime-type as an binary image, such as `image/png` in the `sigFormat` field.
+When a 'wet' signature is required and a prescriber submits a prescription, the FHIR DocumentReference payload will include an extension containing a `signature` field for the electronic signature, specifying its mime-type as a binary image, such as `image/png` in the `sigFormat` field.
 
-For more information, see [Electronic Signatures](electronic-signatures).
+For more information, see [Electronic Signatures](Electronic-Signatures).
 
 ## HL7 FHIR DocumentReference Resource Concept
 

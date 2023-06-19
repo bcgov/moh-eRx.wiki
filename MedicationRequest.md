@@ -1,23 +1,20 @@
 # MedicationRequest Resource
 
-This resource endpoint is following  HL7 FHIR version 4.0.1 resource naming convention and represents an order for both supply of medication and the instructions for administration of the medicine to the patient. This is commonly referred to as a "prescription".  It replaces the paper-based prescription hand written or printed out and signed by a physician.
+This resource endpoint follows the HL7 FHIR version 4.0.1 resource naming convention and represents an order for a prescription to a patient. It replaces the paper-based prescription that is written/printed and signed by a physician.
 
 ## Supported HL7-v2 Interactions
 
 ```javascript
 "contentType": "x-application/hl7-v2+er7"
 ```
+
 | PharmaNet Interaction | Version | Hl7-v2 Request | Required System Scope |
-| ------ | ------ | ------ | ----- |
+| --- | --- | --- | --- |
 | Retrieve patient Prescription record | PNet-R70.5 | TRX_X0_REQUEST | system/MedicationRequest.read |
 | Record Prescription | PNet-R70.5 | TRX_X1_REQUEST | system/MedicationRequest.write |
 | Change Prescription Status | PNet-R70.5 | TRX_X2_REQUEST | system/MedicationRequest.write |
 | Add a Prescription | PNet-R70.5 | TRX_X3_REQUEST | system/MedicationRequest.write |
-| Retrieve prescriber Prescription record | PNet-R70.5 | TRX_X4_REQUEST |  system/MedicationRequest.read|
-
-## Permissions
-
-The resource endpoint examines the HL7-v2 transaction type submitted and then applies a permissions check, examining the access token provided to ensure that the calling client applications has obtained the correct permissions to allow the request to be processed. If not an HTTP 40x Error Code will be returned, without any HL7-v2 response payload. The permission scopes are based on SMART on FHIR specifications.
+| Retrieve prescriber Prescription record | PNet-R70.5 | TRX_X4_REQUEST | system/MedicationRequest.read |
 
 ## Example Request Message
 
@@ -31,7 +28,7 @@ The example contains:
 
 The example contains fully base 64 encoded content as described below:
 
-### Access Token (JWT)
+### Access token (JWT)
 
 ```javascript
 {
@@ -54,7 +51,7 @@ The example contains fully base 64 encoded content as described below:
 }
 ```
 
-### HL7-v2 TRX_X1.X6 Request Message
+### HL7-v2 TRX_X1.X6 request message
 
 ```code
 MSH|^~\&|DESKTOP|BC01111111|DESKTOP|EMRMD|2014/09/02 16:39:52|userID:192.168.0.1|ZPN|100001|P|2.1|123456|
@@ -65,9 +62,9 @@ ZPX|ZPX1^Y^91^nnnnnaaaaa^A^ER^LDJQQ^LDJQQ^LDJQQ^100002^^^20140817^30010101^20140
 ZZZ|TRX|A|100001|91|nnnnnnnnnn|1|TESTING|||ZZZ1^TESTING
 ```
 
-### Electronic Signature  (Not yet supported)
+### Electronic signature (not yet supported)
 
-In accordance with the BC College of Physicians and Surgeons, a prescribing practitioner must supply a "wet" signature, or electronic signature created at the time the prescription was written.  The  example shows how to capture an electronic signature following HL7 FHIR standardized method. While the HL7 FHIR specification also accepts a cryptographic digital signature, it also supports the sharing of a digital image of the signature, as supported in this specification. In this example it is a Base64 encoded version of the Portable Network Graphics image:
+In accordance with the BC College of Physicians and Surgeons, a prescribing practitioner must supply a "wet" signature, an electronic signature created at the time the prescription was written. The example shows how to capture an electronic signature following HL7 FHIR standardized method. While the HL7 FHIR specification primarily accepts a cryptographic digital signature, it also supports the sharing of a digital image of the signature, as supported in this specification. In this example it is a Base64 encoded version of the Portable Network Graphics image:
 
 ![Signature Sample](images/henry.png)
 
@@ -76,7 +73,7 @@ In accordance with the BC College of Physicians and Surgeons, a prescribing prac
 In this request, the above HL7-v2 Request is Base-64 encoded as a FHIR DocumentReference, along with an extension containing the electronic signature capture of the prescriber.
 
 ```code
-POST https://api.example.org/PharmaNet/RxService/v1/MedicationRequest HTTP/1.1
+POST https://pharmanet-api.example.org/api/v1/MedicationRequest HTTP/1.1
 Date: Tue, 04 Aug 2020 21:58:33 GMT
 Content-Type: application/fhir+json
 Content-Length: 34436
@@ -85,13 +82,13 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI4NmRlMD
 {
     "resourceType": "DocumentReference",
     "masterIdentifier": {
-        "system" : "urn:ietf:rfc:3986",
+        "system": "urn:ietf:rfc:3986",
         "value": "urn:uuid:D8196F60-8E3F-40A6-B5C8-B5680B2C21EC"
         },
-    "status" : "current",
+    "status": "current",
     "date": "2020-08-02T21:58:30Z",
     "extension": [{
-        "url" : "https://api.example.org/PharmaNet/documentSignature",
+        "url": "https://api.example.org/PharmaNet/documentSignature",
         "valueSignature": {
             "type": "authorship",
             "when": "2020-08-02T21:57:47Z",

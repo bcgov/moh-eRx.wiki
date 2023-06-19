@@ -1,9 +1,8 @@
-The following table shows the OAuth2 scopes required for a system profile. If  the profile is not listed, that system is not able to access the transaction.
-
+The following table shows the OAuth2 scopes required for a system profile. If the profile is not listed, that system is not able to access the transaction.
 
 | Transaction | API Resource | Authorization Scopes | Permitted System Profile(s) |
-| ------ | ------ | ------ | ----------- |
-| TAC/TDU Adjudicate Claims and Drug Utilization Evaluation (DUE) Update |  [Claim](Claim) | system/Claim.write | MDS, Pharmacy |
+| --- | --- | --- | --- |
+| TAC/TDU Adjudicate Claims and Drug Utilization Evaluation (DUE) Update | [Claim](Claim) | system/Claim.write | MDS, Pharmacy |
 | TCP Patient Protective Word Maintenance | [Consent](Consent) | system/Consent.write, system/Consent.read | MDS, Pharmacy |
 | TDR Drug Monograph Information | [Medication](Medication) | system/Medication.read | COMPAP, EDAP, EMR, In-Patient, Pharmacy |
 | TDT Daily Totals Inquiry/Adjudication Reconciliation | [Claim](Claim) | system/Claim.read | MDS, Pharmacy |
@@ -25,5 +24,4 @@ The following table shows the OAuth2 scopes required for a system profile. If  t
 | TRX (X1/X6) Record a Prescription | [MedicationRequest](MedicationRequest) | system/MedicationRequest.write | EMR, HA-BPMH, MDS, Pharmacy |
 | TRX (X2/X7) Update Prescription Status | [MedicationRequest](MedicationRequest) | system/MedicationRequest.write | EMR, HA-BPMH, MDS, Pharmacy |
 | TRX (X3/X8) Adapt a Prescription | [MedicationRequest](MedicationRequest) | system/MedicationRequest.write | Pharmacy |
-| TRX (X4/X9) Retrieve Prescriber Prescription |  [MedicationRequest](MedicationRequest) |  system/MedicationRequest.read | EMR, HA-BPMH, Pharmacy |
-
+| TRX (X4/X9) Retrieve Prescriber Prescription | [MedicationRequest](MedicationRequest) | system/MedicationRequest.read | EMR, HA-BPMH, Pharmacy |

@@ -1,15 +1,5 @@
 # Table of Contents
 
-* [Home](Home)
-* Getting Started
-  * [API Design](Design)
-  * [Calling the PharmaNet APIs](Invoking-the-APIs)
-  * [Electronic Signatures](Electronic-Signatures)
-* Authentication and Access
-  * [Authentication/Authorization Concepts](Auth-Concepts)
-  * [How to Authenticate](How-to-Authenticate)
-  * [Scopes for System Profiles](Scopes-by-System-Profiles)
-  * [Transaction Access by System Profile](Access-by-System-Profile)
 * API Documentation
   * [Overview](API-Overview)
   * [R70 Interactions](R70-Interactions)

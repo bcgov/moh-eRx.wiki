@@ -1,7 +1,7 @@
 # Table of Contents
 
 * API Documentation
-  * [Overview](API-Overview)
+  * [Overview](Home)
   * [R70 Interactions](R70-Interactions)
   * [HL7v2 Transactions to FHIR Resources](HL7v2-Transactions-to-FHIR-Resources)
   * [Claim Resource](Claim)

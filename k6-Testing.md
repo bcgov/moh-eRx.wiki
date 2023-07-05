@@ -73,6 +73,10 @@ Finally, to execute the test, navigate to `test/k6/api/{name-of-service}/` and e
 /moh-eRx/test/k6/api/Claim$ ERX_ENV=dev ERX_CLIENT=erx_development ERX_CLIENT_SECRET=xxxxx-xxxxx-xxxxx-xxxxx docker compose up
 ```
 
+### Creating test cases
+
+The test cases the k6 program executes are defined in `moh-eRx/test/k6/inc/examples/` as .js files. Each of these files defines the `name`, `purpose`, `version`, and `message` for each of the test cases. There is also an optional boolean field `includeIdentifier` to set whether a master identifier will be included with the api call. Name, purpose, and version are used only for logging purposes, and do not contribute to the api call made by the testing program.
+
 ## Virtual Users (VUs)
 
 k6 applies the concept of Virtual Users. A Virtual User represents a single user interacting with the program, and each iteration represents one interaction or session. Virtual Users can run concurrently and are capable of providing significant load to the application. For example, if 10 VUs ran for 1 minute and each iteration of the script took 10 seconds, the total number of iterations run would be (10 VUs) * (1 minute) * (60 seconds per minute) / (10 seconds per iteration) = 60 VU iterations completed.

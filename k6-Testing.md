@@ -38,7 +38,7 @@ Now the PharmaNet proxy is listening on localhost:8080. If you map the ports dif
 ```bash
 $ dotnet publish Services/{name-of-service}/src/{name-of-service}.csproj -o {temp-directory} -c Release
 $ docker build -f Services/{name-of-service}/src/Dockerfile {temp-directory} -t {name-of-service}
-$ docker run {name-of-service}
+$ docker run --name {unused-name} -p {unused-port}:8080 {name-of-service}
 ```
 
 Now the API is listening on localhost at the chosen port.

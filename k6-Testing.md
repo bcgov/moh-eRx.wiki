@@ -17,8 +17,8 @@ When running smoke tests, it may be easier to run the test scripts on local vers
 1. Build the Docker image and run the container for the proxy by running the following commands in the command line.
 
 ```bash
-/moh-eRx$ docker build -t pnet-proxy/image test/functional/pnet-proxy/
-/moh-eRx$ docker run --name pnet-proxy -p 8080:8080 pnet-proxy/image
+$ docker build -t pnet-proxy/image test/functional/pnet-proxy/
+$ docker run --name pnet-proxy -p 8080:8080 pnet-proxy/image
 ```
 
 2. For each service you'll be testing with, update the PharmaNet proxy endpoint to `http://host.docker.internal:8080/submit` in `Services/{name-of-service}/src/appsettings.json`.
@@ -33,12 +33,12 @@ Now the PharmaNet proxy is listening on localhost:8080. If you map the ports dif
 
 3. Also in appsettings.json, make sure the PharmaNet proxy endpoint is set to the PharmaNet URL you want the API to make requests to. If you're using a local PharmaNet proxy, this URL should be `http://host.docker.internal:8080/submit`. If the PharmaNet system requires additional properties such as Username, Password, or a Client Certificate file, set those fields to the appropriate values. If you don't have a client certificate file, you will get an error if the field is not blank.
 
-4. Build the service and run the service you want to test by running the following commands in the command line. The commands should be run from `Services/{name-of-service}/src/` since that is the directory that contains the service's .csproj file and Dockerfile.
+4. Build the service and run the service you want to test by running the following commands in the command line.
 
 ```bash
-/moh-eRx/Services/{name-of-service}/src/$ dotnet build
-/moh-eRx/Services/{name-of-service}/src/$ docker build -t {name-of-service}/image .
-/moh-eRx/Services/{name-of-service}/src/$ docker run --name {name-of-service} -p {unused-port}:8080 {name-of-service}/image
+$ dotnet publish Services/{name-of-service}/src/{name-of-service}.csproj -o {temp-directory} -c Release
+$ docker build -f Services/{name-of-service}/src/Dockerfile {temp-directory} -t {name-of-service}
+$ docker run {name-of-service}
 ```
 
 Now the API is listening on localhost at the chosen port.
@@ -70,7 +70,7 @@ Finally, to execute the test, navigate to `test/k6/api/{name-of-service}/` and e
 ### Example
 
 ```bash
-/moh-eRx/test/k6/api/Claim$ ERX_ENV=dev ERX_CLIENT=erx_development ERX_CLIENT_SECRET=xxxxx-xxxxx-xxxxx-xxxxx docker compose up
+test/k6/api/Claim$ ERX_ENV=dev ERX_CLIENT=erx_development ERX_CLIENT_SECRET=xxxxx-xxxxx-xxxxx-xxxxx docker compose up
 ```
 
 ### Creating test cases

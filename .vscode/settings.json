@@ -1,9 +1,0 @@
-{
-    "plantuml.diagramsRoot": "/images/src",
-    "plantuml.exportFormat": "png",
-    "plantuml.exportOutDir": "images",
-    "cSpell.words": [
-        "net",
-        "pharma"
-    ]
-}

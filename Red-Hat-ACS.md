@@ -4,11 +4,15 @@ Once the application is deployed in OpenShift, the Red Hat Advanced Cluster Secu
 
 ## Summary of ACS Scan
 
-ACS has scanned the deployed images in the Silver, Gold, and Gold DR clusters. It raises two primary types of issues: security vulnerabilities and policy violations.
+ACS has scanned the deployed images in the Silver, Gold, and Gold DR clusters. It raises two primary types of issues: security vulnerabilities and policy violations. Below is the ACS dashboard showing a summary of the scan.
+
+![ACS Dashboard of the PPM API project](images/ACS-dashboard.png)
 
 ### Security vulnerabilities
 
-Among the security vulnerabilities raised are 322 CVEs across 42 images and 72 deployments. All of these are generic issues in libraries or frameworks that are included in the app by default and do not pose a major security threat. For example, one of the CVEs raises an alert about a bug in the Debian package management system that can lead to a directory traversal when a specially crafted tarball is extracted. This bug is not relevant to our app because we are not using the Debian package manager to extract files on the OpenShift system. Additionally, many of the CVEs have been disputed or declared non-issues by their software maintainers and will never be fixed or are otherwise unfixable.
+Among the security vulnerabilities raised are approximately 320 CVEs across 42 images and 72 deployments. All of these are generic issues in libraries or frameworks that are included in the app by default and do not pose a major security threat. For example, one of the CVEs raises an alert about a bug in the Debian package management system that can lead to a directory traversal when a specially crafted tarball is extracted. This bug is not relevant to our app because we are not using the Debian package manager to extract files on the OpenShift system. Additionally, many of the CVEs have been disputed or declared non-issues by their software maintainers and will never be fixed or are otherwise unfixable.
+
+If you have access to the PPM API project on ACS, you can view the list of CVEs [here](https://acs.developer.gov.bc.ca/main/vulnerability-management/images) and a list of images with counts of CVEs [here](https://acs.developer.gov.bc.ca/main/vulnerability-management/images). If you have access to multiple projects, you caa filter the results by namespace to see only the CVEs present in the PPM API project.
 
 ### Policy violations
 
@@ -40,3 +44,5 @@ No action is required on policy violation 'Kubernetes Actions: Exec into Pod' of
 Several deployments exist across the clusters for 'azure-agent' or a name beginning with 'workspace' and followed by a hexadecimal number. These are used only to help with deployment and are not apps that external users or other services will interact with regularly. Thus certain types of security violations are not important to the operation of these deployments.
 
 Fortunately, none of the above security alerts indicate an issue in the source code of the PPM API project. All alerts point to configuration issues within the OpenShift setup itself.
+
+The list of policy violations can be found at https://acs.developer.gov.bc.ca/main/violations.

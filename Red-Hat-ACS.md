@@ -20,8 +20,10 @@ If you have access to the PPM API project on ACS, you can view the list of CVEs 
 
 Violated security policies include:
 
-- **Ubuntu Package Manager in Image - LOW severity** and **Red Hat Package Manager in Image - LOW severity**
+- **Ubuntu Package Manager in Image**, **Red Hat Package Manager in Image**, and **Red Hat Package Manager Execution - LOW severity**
   - Package managers can give attackers access to additional tools if they already have access to the system. As a best practice, disable packages managers on pods when they are not needed.
+- **Docker CIS 4.1: Ensure That a User for the Container Has Been Created - LOW severity**
+  - It is good practice to run the container as a non-root user, where possible. This can be done via the USER directive in the Dockerfile.
 - **90-Day Image Age - LOW severity**
   - It is a best practice to replace images after 90 days to ensure that bugs and security vulnerabilities can be fixed.
 - **Pod Service Account Token Automatically Mounted - MEDIUM severity**
@@ -35,12 +37,24 @@ Violated security policies include:
 - **Fixable Severity at least Important - HIGH severity**
   - Known vulnerabilities make it easier for adversaries to exploit your application. You can fix these high-severity vulnerabilities by updating to a newer version of the affected component(s).
 
-Several deployments exist across the clusters for 'azure-agent' or 'workspace' containers. These are used only to help with deployment and are not apps that external users or other services will interact with regularly, thus certain types of security violations are less important to the operation of these deployments. All policy violations of 'Ubuntu Package Manager in Image', 'Red Hat Package Manager in Image', 'Kubernetes Actions: Exec into Pod', 'Fixable Severity at least Important', and '90-Day Image Age' exist only in these deployments. Upgrading them to newer versions will likely fix most of these issues.
+Whenever a web terminal is opened in a namespace of this project, a new DevWorkspace is created if one does not already exist. When it's created, this DevWorkspace creates a deployment whose name starts with 'workspace' to run the web terminal. When the terminal is closed, the workspace is not properly deleted. All policy violations of 'Red Hat Package Manager in Image', 'Red Hat Package Manager Execution', 'Kubernetes Actions: Exec into Pod', and '90-Day Image Age' exist only in these deployments.
 
-All other policy violations for 'Pod Service Account Token Automatically Mounted', 'No resource requests or limits specified', and 'Images with no scans' occur only in the API deployments, with the single exception that an 'azure-agent' deployment in the Silver cluster dev environment violates the 'Images with no scans' policy.
+All policy violations for 'Ubuntu Package Manager in Image', 'Pod Service Account Token Automatically Mounted', 'No resource requests or limits specified', and 'Images with no scans' occur only in the API deployments. Additionally, policy violations for 'No resource requests or limits specified' occur only in the Silver cluster.
 
-No action is currently required on policy violation 'Kubernetes Actions: Exec into Pod' of HIGH severity. An automated process creates new 'workspace' deployments when a user gains new access to one of the namespaces for the project. When this happens, ACS detects that the policy was violated and throws an alert.
+No action is required on policy violation 'Kubernetes Actions: Exec into Pod' of HIGH severity. This policy is only violated on deployments created for the purposes of the OpenShift web terminal.
 
 Alerted policy violations for 'Images with no scans' are false positives. The images have all been scanned and the CVEs have been reported. See [Security vulnerabilities](#security-vulnerabilities) for more information on the results of the scans.
 
 The list of policy violations can be found at https://acs.developer.gov.bc.ca/main/violations.
+
+### Fixable Policy Violations
+
+Deployments created for the web terminal can be safely removed after the terminal session is closed. Remove the parent DevWorkspace item (with a name like 'terminal-7b3s06') to safely remove all workspace deployments attached to it. This resolves all alerts about the Red Hat package manager, 90-day image ages, and Kubernetes exec into pod. Note that some alerts that refer to specific events, such as exec into pod, may persist and will need to be manually marked as resolved.
+
+To fix 'Docker CIS 4.1: Ensure That a User for the Container Has Been Created', modify the Dockerfiles of each service to use a non-root user and redeploy.
+
+To fix 'Pod Service Account Token Automatically Mounted', disable the automated service account in OpenShift. To do this, add `automountServiceAccountToken: false` or a value distinct from 'default' for the `serviceAccountName` key to the deployment's Pod configuration.
+
+To fix 'No resource requests or limits specified', add resource requests and limits to the containers. This change should ideally be made somewhere that will affect all future deployments. Note that this is only required in the Silver cluster.
+
+To fix 'Ubuntu Package Manager in Image' and 'Fixable Severity at least Important', the best solution is probably to configure the deployments to use a more recent OS. This will likely fix most of the CVEs that have been patched between versions, and it should also be possible to select an OS that does not come with any package managers installed. This change should also probably be made somewhere in the pipeline.

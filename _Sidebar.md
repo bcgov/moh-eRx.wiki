@@ -17,5 +17,4 @@
   * [HL7 Dotnetcore](HL7-Dotnetcore)
   * [k6 Performance Testing](k6-Testing)
   * [Sample Client Application](Client)
-* Security Scanning
-  * [Advanced Cluster Security](Red-Hat-ACS)
+  * [FHIR Reference](FHIR-Reference)

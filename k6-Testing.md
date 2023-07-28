@@ -21,7 +21,7 @@ $ docker build -t pnet-proxy/image test/functional/pnet-proxy/
 $ docker run --name pnet-proxy -p 8080:8080 pnet-proxy/image
 ```
 
-2. For each service you'll be testing with, update the PharmaNet proxy endpoint to `http://host.docker.internal:8080/submit` in `Services/{name-of-service}/src/appsettings.json`.
+2. For each service you'll be testing with, update PharmanetProxy.Endpoint to `http://host.docker.internal:8080/submit` in `Services/{name-of-service}/src/appsettings.json`.
 
 Now the PharmaNet proxy is listening on localhost:8080. If you map the ports differently, be sure to make the same change everywhere.
 
@@ -31,9 +31,9 @@ Now the PharmaNet proxy is listening on localhost:8080. If you map the ports dif
 
 2. In the service's appsettings.json file, update the Claims Issuer and Authority endpoints under the OpenIdConnect section. Set them both to the URL that the program is fetching the access token from. Since this set up is for running tests, the URL will probably be either the Dev endpoint (`https://common-logon-dev.hlth.gov.bc.ca/auth/realms/v2_pos`) or the Test endpoint (`https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications`).
 
-3. Also in appsettings.json, make sure the PharmaNet proxy endpoint is set to the PharmaNet URL you want the API to make requests to. If you're using a local PharmaNet proxy, this URL should be `http://host.docker.internal:8080/submit`. If the PharmaNet system requires additional properties such as Username, Password, or a Client Certificate file, set those fields to the appropriate values. If you don't have a client certificate file, you will get an error if the field is not blank.
+3. Also in appsettings.json, make sure PharmanetProxy.Endpoint is set to the PharmaNet URL you want the API to make requests to. If you're using a local PharmaNet proxy, this URL should be `http://host.docker.internal:8080/submit`. If the PharmaNet system requires additional properties such as Username, Password, or a Client Certificate file, set those fields to the appropriate values. If you don't have a client certificate file, you will get an error if that field is not blank.
 
-4. Build the service and run the service you want to test by running the following commands in the command line.
+4. Build and run the service you want to test by running the following commands in the command line. Substitute the appropriate values in the commands.
 
 ```bash
 $ dotnet publish Services/{name-of-service}/src/{name-of-service}.csproj -o {temp-directory} -c Release
@@ -45,33 +45,41 @@ Now the API is listening on localhost at the chosen port.
 
 ## Running k6 Tests
 
-The k6 test suite included with this repo acts as a client to the API Services. Given an environment, a client ID, and a client secret, it retrieves a signed JWT access token that it passes to the API with the request. Each API service has a corresponding JavaScript program and docker-compose.yaml file to run the k6 test suite.
+The k6 test suite included with this repo acts as a client to the API Services. Given an environment, a client ID, and a client secret, it retrieves a signed JWT access token that it passes to the API with the request.
 
-Before running a test on a service, make sure the API is running and mapped to the correct port. Follow the steps above to configure it if you haven't yet, and check the values for the service URLs in `test/k6/inc/common.js` (starting at line 45) to make sure they are pointed to the right server (`host.docker.internal` if you are running them locally) and the right port.
+Before running a test on a service, make sure the API is running. Follow the steps above to configure it if you haven't yet, and check the values for the service URLs in `test/k6/inc/common.js` (at line 42) to make sure they are pointed to the right server (`host.docker.internal` if you are running them locally).
 
 The test program will need some values as environment variables in order to authenticate the client to the API. There are three that are required for authentication:
 
 1. ERX_ENV
 
-    The environment in which the API is running. This value can be either "dev", "vs1", or "vs2", and defaults to "dev" if left blank. The "dev" environment corresponds to one URL endpoint the program fetches the access token from, and "vs1" and "vs2" correspond to another.
+    The three-letter environment name in which the API is running. This value must always be set and has no default.
 
 2. ERX_CLIENT
 
-    The client ID used to get the access token. This value should be "erx_development" if the environment is "dev", and "ppm_development" if the environment is "vs1" or "vs2". If left blank, the default value is "erx_development".
+    The client ID used to get the access token. This value should be "erx_development" if the environment is "dev", and "ppm_development" for other non-production environments. If left blank, the default value is "erx_development".
 
 3. ERX_CLIENT_SECRET
 
     The client secret used to get the access token. This value can be retrieved from Keycloak and should correspond to the client ID. This variable has no default value and must always be set.
 
-There are also two testing parameters, ERX_VUS and ERX_ITERATIONS, which both have a default value of 1. See below for more information about what these values mean.
+You must also set the environment variable ERX_SERVICE to the name of the service you want to test. The name should be capitalized, like "Claim" or "MedicationDispense". This variable has no default and must be set.
 
-Finally, to execute the test, navigate to `test/k6/api/{name-of-service}/` and execute the command `docker compose up`. Prefix the command with assignments to the environment variables you want to set. You may need to execute the command in a bash terminal for the prefixed variables to be read properly. You can also export the values into global environment variables, but be careful about storing the client secret this way.
+There are also two testing parameters, ERX_VUS and ERX_ITERATIONS, which both have a default value of 1. See below for more information about what these values mean and how to use them to execute load tests.
+
+Finally, to run the test, navigate to `test/k6/api/` and execute the command `docker compose up`. Prefix the command with assignments to the environment variables you want to set. You may need to execute the command in a bash terminal for the prefixed variables to be read properly. You can also export the values into global environment variables, but be careful about storing the client secret this way.
 
 ### Example
 
 ```bash
-test/k6/api/Claim$ ERX_ENV=dev ERX_CLIENT=erx_development ERX_CLIENT_SECRET=xxxxx-xxxxx-xxxxx-xxxxx docker compose up
+test/k6/api$ ERX_ENV=dev ERX_CLIENT=erx_development ERX_CLIENT_SECRET=xxxxx-xxxxx-xxxxx-xxxxx ERX_SERVICE=MedicationStatement docker compose up
 ```
+
+In this example, the test will be run against MedicationStatement in the dev environment. The container will pick up the test cases from `test/k6/inc/examples/dev/MedicationStatement.js` and run them against the specified dev endpoint.
+
+### run-all.sh
+
+This project also includes a shell script for testing all services simultaneously at `test/k6/run-all.sh`. Simply set the variables by modifying the file and run it to execute the test. This script is especially useful for running load tests since you can test all services at the same time. If your computer has difficulty running all nine test instances concurrently, you can run them sequentially instead by simply removing the `--detach` flag at line 45. Then to avoid seeing all of the logs in the terminal, you can direct the output to `/dev/null` (or anywhere) since the logs will be captured automatically anyways.
 
 ### Creating test cases
 

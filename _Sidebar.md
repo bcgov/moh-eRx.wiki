@@ -15,6 +15,5 @@
   * [Practitioner Resource](Practitioner)
 * Developer Resources
   * [HL7 Dotnetcore](HL7-Dotnetcore)
-  * [k6 Performance Testing](k6-Testing)
   * [Sample Client Application](Client)
   * [FHIR Reference](FHIR-Reference)

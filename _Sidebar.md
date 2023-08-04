@@ -17,3 +17,4 @@
   * [HL7 Dotnetcore](HL7-Dotnetcore)
   * [Sample Client Application](Client)
   * [FHIR Reference](FHIR-Reference)
+  * [GitHub Actions Workflows](Workflows)

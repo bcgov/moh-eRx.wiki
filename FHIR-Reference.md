@@ -4,7 +4,7 @@ The APIs communicate with PharmaNet using the FHIR HL7 data format, defined by [
 
 ## Sending Requests to the APIs in FHIR format
 
-In order to use the APIs to submit requests to PharmaNet, you need to send them in properly formatted data. See the following useful links to the latest published FHIR Documentation Index:
+In order to use the APIs to submit requests to PharmaNet, you need to send properly formatted data. See the following useful links to the latest published FHIR Documentation Index:
 
 - https://hl7.org/fhir/documentation.html
 - https://hl7.org/fhir/messaging.html

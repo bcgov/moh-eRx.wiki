@@ -1,6 +1,8 @@
-This table maps the HL7v2 PharmaNet Transactions to FHIR Resources
+# HL7v2 Transaction Mapping to FHIR Resources
 
-| HL7v2 Transactions | Description | API FHIR Resource Name |
+This table maps the HL7v2 PharmaNet Transactions to FHIR Resources.
+
+| HL7v2 Transaction | Description | API FHIR Resource Name |
 | --- | --- | --- |
 | TAC-TDU | Dispense Claims | [Claim](Claim) |
 | TAC-TDU-TRP | Dispense Claim with TRP | [Claim](Claim) |
@@ -30,4 +32,4 @@ This table maps the HL7v2 PharmaNet Transactions to FHIR Resources
 
 ## Mapping Challenges
 
-Mapping some of the PharmaNet concepts, such as Patient [Medication] Profile, to the API collection was challenging. We made the decision to map TPI Adverse Reactions, DUE lookups, and other aspects of the patient's profile to the MedicationStatement FHIR Resource. This assigns a lot of resources to that resource scope, but it also simplifies the API structure by avoiding the inclusion of the FHIR AdverseEvent resource and others.
+Mapping some of the PharmaNet concepts to the API collection, such as Patient Medication Profile, was challenging. We made the decision to map TPI Adverse Reactions, DUE lookups, and other aspects of the patient's profile to the MedicationStatement FHIR Resource. This simplifies the API structure by avoiding the inclusion of the FHIR AdverseEvent resource and others.

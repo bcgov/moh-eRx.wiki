@@ -11,39 +11,37 @@ This example client uses .NET 6.0, which you can use to create server apps, comm
 
 Build the project by running `dotnet build` in the command line from `Client/src/`.
 
-## Debug
-
-The .vscode/launch.json file is included in this repo to show you how to configure debugging this console app.
-
 ## Run
 
 Fill out the fields in `Client/src/appsettings.json` with the appropriate configuration values. Run the project by running `dotnet run` in the command line from `Client/src/`.
 
 # How it Works
 
-This example client application follows several steps to authenticate and authorize the user before the request is processed by the APIs. The configuration file `appsettings.json` that is referenced is located at `Client/src/appsettings.json`. After the client is authenticated, it submits a single request given in the configuration file.
+This example client application follows several steps to authenticate and authorize the user before the request is processed by the APIs. After the client is authenticated, it submits a single request given in the configuration file.
+
+The configuration file `appsettings.json` that referred to in the following instructions is located at `Client/src/appsettings.json`.
 
 ## Authentication
 
-1. First, the program reads the configuration values from `appsettings.json`. Then if `"UseKeyFile"` is `true`, it will attempt to read the key from the supplied .pfx file (see below for instructions to create this file). If `"UseKeyFile"` is `false`, the program will instead use `"ClientId"` and `"ClientSecret"` to authenticate itself.
+1. First, the program reads the configuration values from `appsettings.json`. Then if `UseKeyFile` is `true`, it will attempt to read the key from the supplied .pfx file (see below for instructions to create this file). If `UseKeyFile` is `false`, the program will instead use `ClientId` and `ClientSecret` to authenticate itself.
 
-2. Next, the program will determine what URL endpoint it should get the access token from. It gets this URL by querying the given `"Authority"` string suffixed with `/.well-known/openid-configuration`. If you are getting 404 Not Found errors at this point, make sure that you've entered only the Keycloak base URL in the `"Authority"` field of `appsettings.json`. The result of this operation is another URL that the client application will use for the actual authentication.
+2. Next, the program will determine what URL endpoint it should get the access token from. It gets this URL by querying the given `Authority` string suffixed with `/.well-known/openid-configuration`. If you are getting 404 Not Found errors at this point, make sure that you've entered only the Keycloak base URL in the `Authority` field of `appsettings.json`. The result of this operation is another URL that the client application will use for the actual authentication.
 
-3. The program sends a request to the URL it received in step 2. In this request it will include the `"Audience"` and `"Scope"` parameters from `"appsettings.json"`, as well as the chosen authentication credentials (key file or ID and secret). If the authentication is successful, the server will return a JSON Web Token that will provide the client with access to the stated scope.
+3. The program sends a request to the URL it received in step 2. In this request it will include the `Audience` and `Scope` parameters from `appsettings.json`, as well as the chosen authentication credentials (key file or ID and secret). If the authentication is successful, the server will return a JSON Web Token that will provide the client with access to the stated scope.
 
 ## Authorization
 
-With the access token the client receives in step 3 of Authentication, the client is ready to submit a request to the `"ServiceUrl"` given in the same `appsettings.json` file. This should be the URL to one of the nine API services within this application. The API must be active and ready to receive requests.
+With the access token the client receives in step 3 of Authentication, the client is ready to submit a request to the `ServiceUrl` given in the same `appsettings.json` file. This should be the URL to one of the nine API services within this application. The API must be active and ready to receive requests.
 
-1. The client loads the HL7-v2 formatted data payload given in `appsettings.json` into the program. It encodes it in base64 and wraps it in a FHIR-style JSON object. This JSON object will form the body of the request to the API.
+1. The client loads the HL7-v2 formatted data payload given in `appsettings.json` into the program. It encodes it in base64 and wraps it in a FHIR-compliant JSON object. This JSON object will form the body of the request to the API.
 
-2. The client creates an HTTPRequestMethod object and populates it with the appropriate content and headers. The headers are `Content-Type: application/json` and `Authorization: Bearer {access token}`. The body/content is the FHIR-style JSON object from step 2, converted to a string.
+2. The client creates an HTTPRequestMethod object and populates it with the appropriate content and headers. The headers are `Content-Type: application/json` and `Authorization: Bearer {access token}`. The content is the FHIR-style JSON object from step 2, converted to a string.
 
-3. The HTTP request is sent to the destination service which verifies the access token. If the token is *not* successfully verified and authorized, a 401 Unauthorized error response will be returned to the client. Otherwise, the response will reflect the success or failure of the operation. If you get errors at this stage during testing, check the logs of the API (if you have access to them) to see more detailed messages. Also check the logs of the PharmaNet system the API is using to see if it recorded an interaction.
+3. The HTTP request is sent to the destination service which verifies the access token. If the token is *not* successfully verified and authorized, a 401 Unauthorized error response will be returned to the client. Otherwise, the response will reflect the success or failure of the operation. If you get errors at this stage during testing, check the logs of the API (if you have access to them) to see more detailed messages. Also check the logs of the PharmaNet environment the API is using to see if it recorded an interaction.
 
 ## Example Configuration
 
-Below is an example `Client/src/appsettings.json` file. In this example, no key file is provided so the program will be configured to use the client ID and secret. This example assumes that you have the Claim API running in a Docker container mapped to localhost:8181. The HL7 Payload is one of the sample messages from the k6 test suite for the Claim service, and the client secret should be for the ppm_development ID.
+Below is an example `appsettings.json` file. In this example, no key file is provided so the program will be configured to use the client ID and secret. This example assumes that you have the Claim API running in a Docker container mapped to localhost:8181. The HL7 Payload is one of the sample messages from the k6 test suite for the Claim service.
 
 ```json
 {
@@ -53,20 +51,20 @@ Below is an example `Client/src/appsettings.json` file. In this example, no key 
     "OpenIdConnect": {
         "Audience": "",
         "Authority": "https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications",
-        "ClientId": "ppm_development",
-        "ClientSecret": "your-client-secret",
+        "ClientId": "{your-client-id}",
+        "ClientSecret": "{your-client-secret}",
         "Scope": "openid system/Claim.write system/Claim.read"
     },
     "JwtSigning": {
-        "CertificatePassword": "your-pfx-password",
-        "CertificatePfxFile": "your.pfx"
+        "CertificatePassword": "{your-certificate-password}",
+        "CertificatePfxFile": "{your-certificate.pfx}"
     }
 }
 ```
 
-# Generating and Using Signed JWT for Client Authentication with Keycloak
+# Generating and Using a Signed JWT for Client Authentication with Keycloak
 
-Keycloak can generate a keystore.jks file containing the private key for the client application. It can also accept the upload of a JKS or PFX certificate or PEM for validating the signed JWT provided by the client during authentication. You can also have Keycloak point to a URL where you keep your public keys in a JWKS file. Then you are responsible for generating/maintaining your certificates and their corresponding public/private key pairs. This might be attractive for all to minimize configurations needed at Keycloak.
+Keycloak can generate a keystore.jks file containing the private key for the client application. It can also accept the upload of a JKS or PFX certificate or PEM for validating the signed JWT provided by the client during authentication. You can also have Keycloak point to a URL where you keep your public keys in a JWKS file. Then you are responsible for generating/maintaining your certificates and their corresponding public/private key pairs. This can help to minimize configurations in Keycloak.
 
 In this example client, the Keycloak administrator provides us with a keystore.jks file and its password. We need to convert this file to a pfx certificate file to allow us to sign the JWT.
 
@@ -79,11 +77,10 @@ If Keycloak is supplying your client's private key, it will hang onto the public
 You will need to know the JKS source password, but first you will be prompted to enter a destination password for the pfx file. It will need to be at least 6 characters long.
 
 ```bash
-keytool -importkeystore -srckeystore keystore.jks \
- -destkeystore keystore.pfx -srcstoretype jks -deststoretype pkcs12
+keytool -importkeystore -srckeystore keystore.jks -destkeystore keystore.pfx -srcstoretype jks -deststoretype pkcs12
 ```
 
-You can now use this pfx file in the Client example, and its private key will be used to sign the JWT for OAuth 2.0 authentication against Keycloak. You will use the password you set in the appsettings.json configuration file as well.
+You can now use this pfx file in the Client example, and its private key will be used to sign the JWT for OAuth 2.0 authentication against Keycloak. You will use the password you set in the `appsettings.json` configuration file as well.
 
 You will want to research ways to store certificates securely and in a way that makes them available to the app configurations.
 
@@ -93,7 +90,7 @@ If you want to check the signing of the JWT using your public key, you can creat
 
 ### Step 1 - Convert the PKCS File to a PEM File
 
-Using openssl, you will now convert the p12 file to pem format. The pem will also require a passphrase to be set.
+Using openssl, you will now convert the pkcs12 file to pem format. The pem will also require a passphrase to be set.
 
 ```bash
 openssl pkcs12 -in keystore.pfx -out keystore.pem
@@ -105,7 +102,7 @@ openssl pkcs12 -in keystore.pfx -out keystore.pem
 openssl rsa -in keystore.pem -RSAPublicKey_out > keystore_public.txt
 ```
 
-If you paste your base64 encoded Signed Jwt into https://jwt.io, you can then paste the contents of your public key file to verify that your Jwt is properly signed. This is what Keycloak will do to verify that you signed your Jwt.
+If you paste your base64 encoded Signed Jwt into https://jwt.io/, you can then paste the contents of your public key file to verify that your Jwt is properly signed. This is what Keycloak will do to verify that you signed your Jwt.
 
 # Warning
 

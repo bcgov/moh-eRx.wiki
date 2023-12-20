@@ -10,7 +10,7 @@ The Claim service is used by providers, payers, and insurers to exchange financi
 "contentType": "x-application/hl7-v2+er7"
 ```
 
-| PharmaNet Request Interaction | Version(s) | Hl7-v2 Request | Required System Scope |
+| PharmaNet Interaction | Version | Hl7-v2 Request | Required System Scope |
 | --- | --- | --- | --- |
 | Adjudicate a Dispense Claim | PNet-R70.5 | TACTDU_01_REQUEST | system/Claim.write |
 | Adjudicate a Dispense Claim Reversal | PNet-R70.5 | TACTDU_11_REQUEST | system/Claim.write |
@@ -32,5 +32,6 @@ The Claim service is used by providers, payers, and insurers to exchange financi
 ```code
 TBD
 ```
+
 Comments:
   1. userID - must be replaced with the actual authenticated ID of an individual user

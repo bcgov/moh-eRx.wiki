@@ -13,6 +13,7 @@ The Claim service is used by providers, payers, and insurers to exchange financi
 | PharmaNet Interaction | Version | Hl7-v2 Request | Required System Scope |
 | --- | --- | --- | --- |
 | Adjudicate a Dispense Claim | PNet-R70.5 | TACTDU_01_REQUEST | system/Claim.write |
+| Adjudicate a Dispense Claim Adjustment, Reversal, or Resubmission| PNet-R70.5 | TACTDU_04_REQUEST | system/Claim.write |
 | Adjudicate a Dispense Claim Reversal | PNet-R70.5 | TACTDU_11_REQUEST | system/Claim.write |
 | Adjudicate a Dispense Claim TAC/TDU/TRP | PNet-R70.5 | TACTDUTRP_01_REQUEST | system/Claim.write |
 | Adjudicate a Dispense Claim TAC/TDU/TRR | PNet-R70.5 | TACTDUTRR_01_REQUEST | system/Claim.write |

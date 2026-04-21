@@ -8,6 +8,8 @@
 | PharmaNet | TRX_X0.X5_RESPONSE | Retrieve patient prescription record response | [MedicationRequest](MedicationRequest) |
 | PharmaNet | TRX_X4.X9 | Retrieve prescriber prescription record | [MedicationRequest](MedicationRequest) |
 | PharmaNet | TRX_X4.X9_RESPONSE | Retrieve prescriber prescription record response | [MedicationRequest](MedicationRequest) |
+| PharmaNet | TRXTRP_X0.X5 | Retrieve patient prescription and medication profile record | [MedicationRequest](MedicationRequest) |
+| PharmaNet | TRXTRP_X0.X5_RESPONSE | Retrieve patient prescription and medication profile record response | [MedicationRequest](MedicationRequest) |
 | PharmaNet | TRP_00.50 | Patient profile information (complete) | [MedicationStatement](MedicationStatement) |
 | PharmaNet | TRP_00.50_RESPONSE | Patient profile information (complete) response | [MedicationStatement](MedicationStatement) |
 | PharmaNet | TRR_00.50 | Patient profile information (latest) | [MedicationStatement](MedicationStatement) |

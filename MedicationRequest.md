@@ -15,6 +15,7 @@ This resource endpoint follows the HL7 FHIR version 4.0.1 resource naming conven
 | Change Prescription Status | PNet-R70.5 | TRX_X2_REQUEST | system/MedicationRequest.write |
 | Add a Prescription | PNet-R70.5 | TRX_X3_REQUEST | system/MedicationRequest.write |
 | Retrieve prescriber Prescription record | PNet-R70.5 | TRX_X4_REQUEST | system/MedicationRequest.read |
+| Retrieve prescriber Prescription and Medication record | PNet-R70.5 | TRXTRP_X0_REQUEST | system/MedicationRequest.read |
 
 ## Example Request Message
 

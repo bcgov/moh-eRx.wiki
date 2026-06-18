@@ -15,6 +15,7 @@
     - [Patient](Patient)
     - [Practitioner](Practitioner)
 - Developer Resources
+  - [Keycloak Verification](Keycloak-Verification)
   - [HL7 Dotnetcore](HL7-Dotnetcore)
   - [Sample Client Application](Client)
   - [FHIR Reference](FHIR-Reference)

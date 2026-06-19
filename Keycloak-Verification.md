@@ -8,7 +8,7 @@ Review the comments in the script below for further information.
 - save the content below as a .ps1 file on the system to be tested
 - edit to meet your requirements, e.g. enter your credentials
 - open Powershell and cd to the folder where you saved the .ps1 file
-- "execute" the file (same as running a .bat file)
+- "execute" the file (same as running a .bat file), e.g. type `./keycloak_verification.ps1` and hit enter
 
 ```
 # KeyCloak verification Powershell script (.ps1)

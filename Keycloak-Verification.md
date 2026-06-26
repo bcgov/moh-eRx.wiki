@@ -7,14 +7,12 @@ This page describes how to verify that your system can successfully request an a
 Review the document [Do-you-have-a-certificate-problem.docx](./docs/Do-you-have-a-certificate-problem.docx) to insure your system has the necessary root and intermediate certificates in place.
 
 **Instructions**:
+
 - save the content below as a .ps1 file on the system to be tested (e.g. `keycloak-test.ps1`)
 - edit the script to meet ***your requirements***, e.g. enter your credentials
 - open `Powershell` and `cd` to the folder where you saved the `.ps1` file
 - `execute` the file, for example type `./keycloak-test.ps1` and hit the `Enter` key
 - **Review the contents of the script in full before running.**
-
----
-
 
 ```
 # KeyCloak verification Powershell script (.ps1)

@@ -2,13 +2,19 @@
 
 This page describes how to verify that your system can successfully request an access token from the Ministry of Health Keycloak server. Use the PowerShell example below to test connectivity, client credentials, and the Keycloak token endpoint for both sandbox and production environments.
 
-Review the comments in the script below for further information.
+**Prerequisite Keycloak Required Certificates**
+
+Review the document [Do-you-have-a-certificate-problem.docx](./docs/Do-you-have-a-certificate-problem.docx) to insure your system has the necessary root and intermediate certificates in place.
 
 **Instructions**:
-- save the content below as a .ps1 file on the system to be tested
-- edit to meet your requirements, e.g. enter your credentials
-- open Powershell and cd to the folder where you saved the .ps1 file
-- "execute" the file (same as running a .bat file)
+- save the content below as a .ps1 file on the system to be tested (e.g. `keycloak-test.ps1`)
+- edit the script to meet ***your requirements***, e.g. enter your credentials
+- open `Powershell` and `cd` to the folder where you saved the `.ps1` file
+- `execute` the file, for example type `./keycloak-test.ps1` and hit the `Enter` key
+- **Review the contents of the script in full before running.**
+
+---
+
 
 ```
 # KeyCloak verification Powershell script (.ps1)

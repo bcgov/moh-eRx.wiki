@@ -17,6 +17,7 @@
 - Developer Resources
   - [Keycloak Verification](Keycloak-Verification)
   - [HL7 Dotnetcore](HL7-Dotnetcore)
-  - [Sample Client Application](Client)
+  - [Sample .Net Client Application](Client)
+  - [Simple Java Demonstration](./java)
   - [FHIR Reference](FHIR-Reference)
   - [GitHub Actions Workflows](Workflows)

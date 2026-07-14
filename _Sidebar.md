@@ -18,6 +18,6 @@
   - [Keycloak Verification](Keycloak-Verification)
   - [HL7 Dotnetcore](HL7-Dotnetcore)
   - [Sample .Net Client Application](Client)
-  - [Simple Java Demonstration](java)
+  - [Simple Java Demonstration](https://github.com/bcgov/moh-eRx/tree/main/Java-Demo)
   - [FHIR Reference](FHIR-Reference)
   - [GitHub Actions Workflows](Workflows)

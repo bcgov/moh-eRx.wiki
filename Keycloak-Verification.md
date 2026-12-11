@@ -4,7 +4,7 @@ This page describes how to verify that your system can successfully request an a
 
 **Prerequisite Keycloak Required Certificates**
 
-Review the document [Do-you-have-a-certificate-problem.docx](./docs/Do-you-have-a-certificate-problem.docx) to insure your system has the necessary root and intermediate certificates in place.
+Review the document [Swiss-Cheese-Certs.docx](./docs/Swiss-Cheese-Certs.docx) to insure your system has the necessary root and intermediate certificates in place.
 
 **Instructions**:
 

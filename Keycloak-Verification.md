@@ -1,4 +1,4 @@
-# Announcement: Root Certificate Change
+# Announcement: Root Certificate Change Jan. 9, 2027
 The Province of British Columbia is transitioning to SwissSign as its TLS/SSL certificate provider, effective January 9, 2027.
 
 To ensure continued connectivity, pharmacies must complete the steps outlined in the "Prerequisite Keycloak Required Certificates" section of the document below before this date.

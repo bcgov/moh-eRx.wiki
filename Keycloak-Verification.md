@@ -1,3 +1,8 @@
+# Announcement: Root Certificate Change Jan. 9, 2027
+The Province of British Columbia is transitioning to SwissSign as its TLS/SSL certificate provider, effective January 9, 2027.
+
+To ensure continued connectivity, pharmacies must complete the steps outlined in the "Prerequisite Keycloak Required Certificates" section of the document below before this date.
+
 # Verifying Keycloak Access
 
 This page describes how to verify that your system can successfully request an access token from the Ministry of Health Keycloak server. Use the PowerShell example below to test connectivity, client credentials, and the Keycloak token endpoint for both sandbox and production environments.
